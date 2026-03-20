@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const navItems = [
-  { en: "About", vi: "Giới thiệu", href: "#about" },
+  { en: "About", vi: "Giới thiệu", href: "#hero-section" },
   { en: "Skills", vi: "Kỹ năng", href: "#skills" },
   { en: "Experience", vi: "Kinh nghiệm", href: "#experience" },
   { en: "Projects", vi: "Dự án", href: "#projects" },
@@ -17,10 +17,10 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass">
+    <nav className="fixed top-0 left-0 right-0 z-50 glass"  style={{ zIndex: 1000 }}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
         <a href="#" className="font-heading text-lg font-bold text-gradient">
-          {"<BaoDev />"}
+          {"<BaoDev/>"}
         </a>
 
         {/* Desktop */}

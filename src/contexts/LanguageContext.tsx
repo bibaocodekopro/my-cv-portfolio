@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode, useEffect } from "react";
 
 type Lang = "en" | "vi";
 
@@ -11,7 +11,23 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | null>(null);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [lang, setLang] = useState<Lang>("en");
+  // Lấy ngôn ngữ từ localStorage khi khởi tạo
+  const getInitialLang = (): Lang => {
+    const savedLang = localStorage.getItem("language") as Lang;
+    if (savedLang && (savedLang === "en" || savedLang === "vi")) {
+      return savedLang;
+    }
+    // Mặc định là tiếng Anh
+    return "en";
+  };
+
+  const [lang, setLang] = useState<Lang>(getInitialLang);
+
+  // Lưu ngôn ngữ vào localStorage khi thay đổi
+  useEffect(() => {
+    localStorage.setItem("language", lang);
+  }, [lang]);
+
   const t = (en: string, vi: string) => (lang === "en" ? en : vi);
 
   return (
