@@ -2,7 +2,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-
+import icon from "@/assets/icon_.png";
 const navItems = [
   { en: "About", vi: "Giới thiệu", href: "#hero-section" },
   { en: "Skills", vi: "Kỹ năng", href: "#skills" },
@@ -20,7 +20,8 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 glass"  style={{ zIndex: 1000 }}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
         <a href="#" className="font-heading text-lg font-bold text-gradient">
-          {"<BaoDev/>"}
+          <img src={icon} alt="BaoDev Icon" className="w-8 h-8 inline-block" />
+          BaoDev
         </a>
 
         {/* Desktop */}
