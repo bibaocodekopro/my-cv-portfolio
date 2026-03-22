@@ -191,9 +191,9 @@ const HeroSection = () => {
               <Linkedin className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" /> LinkedIn
             </a>
 
-            <a href="https://github.com/bibaocodekopro" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors group">
+            {/* <a href="https://github.com/bibaocodekopro" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors group">
               <Github className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" /> GitHub
-            </a>
+            </a> */}
             <a href="https://fb.com/bibaocodekopro" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors group">
               <Facebook className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" /> Facebook
             </a>

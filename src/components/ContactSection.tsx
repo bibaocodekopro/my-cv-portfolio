@@ -8,9 +8,9 @@ const ContactSection = () => {
     { icon: Mail, label: "nguyenhaquocbao2023@gmail.com", href: "mailto:nguyenhaquocbao2023@gmail.com", isLong: true },
     { icon: Phone, label: "038 246 0421", href: "tel:0382460421" },
     { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/quocbao19/" },
-    { icon: Github, label: "GitHub", href: "https://github.com/bibaocodekopro" },
+    // { icon: Github, label: "GitHub", href: "https://github.com/bibaocodekopro" },
     { icon: Facebook, label: "Facebook", href: "https://facebook.com/b1231121" },
-    { icon: MapPin, label: t("District 3, HCMC", "Quận 3, TP.HCM"), href: "#", isLocation: true },
+    // { icon: MapPin, label: t("District 3, HCMC", "Quận 3, TP.HCM"), href: "#", isLocation: true },
   ];
 
   return (
@@ -42,7 +42,7 @@ const ContactSection = () => {
         </p>
 
         {/* Contact grid */}
-        <div className="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto">
+        <div className="flex flex-wrap justify-center gap-3 max-w-5xl mx-auto">
           {contactItems.map((item, i) => (
             <a
               key={i}
