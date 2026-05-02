@@ -39,7 +39,7 @@ const categorizeTech = (tech: string) => {
   }
 
   // Practices & Architecture - đồng bộ với getSkillStyle
-  if (["rest api", "websocket", "microservices", "code review", "api", "graphql", "grpc", "restful"].some(t => techLower.includes(t))) {
+  if (["rest api", "websocket", "microservices", "api", "graphql", "grpc", "restful"].some(t => techLower.includes(t))) {
     return "practices";
   }
 
@@ -90,7 +90,7 @@ const experiences = [
     company: "NASYS",
     url: "https://nasys.vn",
     role: { en: "Full Stack Developer", vi: "Full Stack Developer" },
-    period: "12/2023 - 02/2026",
+    period: "7/2023 - 02/2026",
     projects: [
       {
         name: "U PHARM PASS (UPP)",
@@ -123,7 +123,7 @@ const experiences = [
         name: "ORDERTABLE",
         url: "https://table.nasys.vn",
         subtitle: { en: "POS & Restaurant Management System", vi: "Hệ thống POS & Quản lý nhà hàng" },
-        period: "06/2024 – 01/2026",
+        period: "02/2024 – 10/2025",
         tech: "PHP, Laravel, Bootstrap, jQuery, WebSocket, MySQL, SVN",
         desc: {
           en: `Developed a <b>POS and restaurant management system</b> supporting order processing, inventory management, staff operations, and automated payments. The platform enables <b>real-time order synchronization between customers, cashiers, and kitchen displays</b>, and allows customers to place orders via <b>QR code at tables</b>.`,
@@ -150,7 +150,7 @@ const experiences = [
         name: "REMOTE7 (Korea)",
         url: "https://remote7.com",
         subtitle: { en: "Remote Computer Control System", vi: "Hệ thống điều khiển máy tính từ xa" },
-        period: "12/2023 – 06/2024",
+        period: "07/2023 – 02/2024",
         tech: "PHP, jQuery, Bootstrap, WebSocket, Python, SVN",
         desc: {
           en: `Developed a system that allows users to <b>remotely control a computer through a web browser</b>, supporting folder navigation, file management, and command-line access on the client machine using <b>WebSocket-based real-time communication</b>.`,
@@ -177,12 +177,12 @@ const experiences = [
     company: "Khóa Vàng",
     url: "https://khoavang.vn",
     role: { en: "Full Stack Developer", vi: "Full Stack Developer" },
-    period: "10/2023 - 12/2023",
+    period: "05/2023 - 06/2023",
     projects: [
       {
         name: "E-commerce Platform",
         subtitle: { en: "Computer Hardware Sales", vi: "Bán phần cứng máy tính" },
-        period: "10/2023 - 12/2023",
+        period: "05/2023 - 06/2023",
         tech: "Laravel, PHP, jQuery, Bootstrap, MySQL, GitHub",
         desc: {
           en: `Developed an <b>e-commerce platform for computer hardware sales</b> and after-sales services, supporting product browsing, order management, and warranty tracking.`,
@@ -211,12 +211,12 @@ const experiences = [
     company: "ZERO NINE JSC",
     url: "",
     role: { en: "Frontend Intern", vi: "Thực tập sinh Frontend" },
-    period: "06/2023 - 07/2023",
+    period: "02/2023 - 04/2023",
     projects: [
       {
         name: "E-commerce Platform",
         subtitle: { en: "Laptop Sales", vi: "Bán laptop" },
-        period: "06/2023 - 07/2023",
+        period: "02/2023 - 04/2023",
         tech: "Angular, React, jQuery, Bootstrap, GitHub",
         desc: {
           en: `Developed and maintained an <b>e-commerce platform for laptop sales</b>.`,

@@ -118,7 +118,7 @@ const getSkillStyle = (skill: string) => {
   }
   
   // Practices & Architecture
-  if (["rest api", "websocket", "microservices", "code review", "api", "graphql", "grpc"].some(t => skillLower.includes(t))) {
+  if (["rest api", "websocket", "microservices", "api", "graphql", "grpc"].some(t => skillLower.includes(t))) {
     return {
       bg: "bg-orange-500/10",
       text: "text-orange-400",
@@ -197,7 +197,7 @@ const skills = [
   { category: { en: "Frameworks", vi: "Framework" }, items: ["Laravel", "Node.js", "Vue.js", "jQuery", "Bootstrap", "Ant Design Vue"] },
   { category: { en: "Databases", vi: "Cơ sở dữ liệu" }, items: ["MySQL", "SQL Server"] },
   { category: { en: "Tools & DevOps", vi: "Công cụ & DevOps" }, items: ["SVN", "GitHub", "Redis", "Elasticsearch"] },
-  { category: { en: "Practices", vi: "Phương pháp" }, items: ["REST API", "WebSocket",  "Prisma", "Sequelize", "CI/CD", "Code Review"] },
+  { category: { en: "Practices", vi: "Phương pháp" }, items: ["REST API", "WebSocket",  "Prisma", "Sequelize", "CI/CD"] },
 ];
 
 const SkillsSection = () => {

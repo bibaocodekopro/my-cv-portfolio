@@ -109,8 +109,8 @@ const HeroSection = () => {
           {/* Description với animation */}
           <p className="text-muted-foreground leading-relaxed max-w-lg opacity-0 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
             {t(
-              "Web Developer with 2+ years of experience building real-time business systems, including POS systems and pharmacy management platforms supporting 100+ branches. Skilled in RESTful APIs, WebSocket-based synchronization, payment integration, and database performance optimization.",
-              "Web Developer với hơn 2 năm kinh nghiệm xây dựng hệ thống kinh doanh thời gian thực, bao gồm hệ thống POS và nền tảng quản lý nhà thuốc hỗ trợ hơn 100 chi nhánh. Thành thạo RESTful APIs, đồng bộ WebSocket, tích hợp thanh toán và tối ưu hiệu suất cơ sở dữ liệu."
+              "Web Developer with 3 years of experience building real-time business systems, including POS systems and pharmacy management platforms supporting 100+ branches. Skilled in RESTful APIs, WebSocket-based synchronization, payment integration, and database performance optimization.",
+              "Web Developer với 3 năm kinh nghiệm xây dựng hệ thống kinh doanh thời gian thực, bao gồm hệ thống POS và nền tảng quản lý nhà thuốc hỗ trợ hơn 100 chi nhánh. Thành thạo RESTful APIs, đồng bộ WebSocket, tích hợp thanh toán và tối ưu hiệu suất cơ sở dữ liệu."
             )}
           </p>
 
@@ -148,7 +148,7 @@ const HeroSection = () => {
           {/* Mini stats với counter animation */}
           <div className="flex gap-8 text-sm pt-2">
             <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>
-              <Counter end={2} suffix="+" />
+              <Counter end={3} />
               <div className="text-muted-foreground">{t("Years", "Năm")}</div>
             </div>
             <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: "0.5s", animationFillMode: "forwards" }}>
@@ -226,7 +226,7 @@ const HeroSection = () => {
             </div>
 
             <div className="absolute -bottom-3 -right-3 w-20 h-20 bg-primary/10 rounded-xl border border-primary/20 flex items-center justify-center font-heading text-primary text-sm font-bold animate-bounce-in group-hover:scale-110 transition-transform">
-              2+ {t("years", "năm")}
+              3 {t("years", "năm")}
             </div>
           </div>
         </div>

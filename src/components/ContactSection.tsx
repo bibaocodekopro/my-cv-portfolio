@@ -85,14 +85,14 @@ const ContactSection = () => {
         </div>
 
         {/* Optional: Thêm thông tin liên hệ phụ */}
-        <div className="mt-12 text-center opacity-0 animate-fade-in-up" style={{ animationDelay: "0.6s", animationFillMode: "forwards" }}>
+        {/* <div className="mt-12 text-center opacity-0 animate-fade-in-up" style={{ animationDelay: "0.6s", animationFillMode: "forwards" }}>
           <p className="text-xs text-muted-foreground">
             {t(
               "Based in Ho Chi Minh City, available for remote work worldwide",
               "Có mặt tại TP.HCM, sẵn sàng làm việc từ xa trên toàn thế giới"
             )}
           </p>
-        </div>
+        </div> */}
       </div>
 
       <style>{`
