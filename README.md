@@ -1,3 +1,17 @@
-# Welcome to your Lovable project
+# my-cv-portfolio
 
-TODO: Document your project here
+> Portfolio của Sếp · Powered by React + Vite + TailwindCSS
+
+## Setup
+
+```bash
+npm install
+npm run dev
+```
+
+## Stack
+
+- React 18 + TypeScript
+- Vite
+- TailwindCSS + shadcn/ui
+- Bun (khuyến nghị) hoặc npm
