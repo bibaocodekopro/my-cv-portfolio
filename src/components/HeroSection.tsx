@@ -322,16 +322,23 @@ const HeroSection = () => {
               <IdCard width={270} height={352} className="hidden sm:block">
                 {/* employee badge */}
                 <div className="h-full rounded-[1.25rem] border border-border/80 bg-card shadow-2xl overflow-hidden">
-                  {/* lanyard slot */}
-                  <div className="flex justify-center pt-3 pb-1">
-                    <div className="w-12 h-2 rounded-full bg-background/90 border border-border/70" />
+                  {/* punched slot: transparent window so the rope (behind card) shows through */}
+                  <div className="relative flex justify-center pt-2.5 pb-1.5">
+                    <div className="relative w-16 h-4">
+                      {/* eyelet ring — border only, center transparent */}
+                      <div className="absolute inset-0 rounded-full border-[3px] border-border/90 shadow-[0_1px_3px_rgb(0_0_0/0.5)]" />
+                      {/* inner metal sheen */}
+                      <div className="absolute inset-[3px] rounded-full border border-[hsl(262_90%_70%)]/50" />
+                      {/* top highlight */}
+                      <div className="absolute top-[1px] left-3 right-3 h-px bg-white/25 rounded-full" />
+                    </div>
                   </div>
                   <div className="px-4 pb-4">
                     <div className="rounded-xl overflow-hidden relative">
                       <img
                         src={profileImg}
                         alt="Nguyễn Hà Quốc Bảo"
-                        className="w-full aspect-[4/5] object-cover object-center"
+                        className="w-full aspect-square object-cover object-center"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
                       <div className="absolute bottom-2 left-2.5 font-mono text-[10px] tracking-widest uppercase text-primary">
