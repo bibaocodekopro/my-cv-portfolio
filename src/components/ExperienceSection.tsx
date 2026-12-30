@@ -1,311 +1,249 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { url } from "inspector";
-import { Briefcase, Code2, Database, Globe, Cpu, Wrench, Workflow, GitBranch } from "lucide-react";
-import { a } from "vitest/dist/chunks/suite.d.FvehnV49.js";
+import { motion } from "framer-motion";
+import { Briefcase, MapPin } from "lucide-react";
 
-
-// Tech categories với màu sắc và icons - ĐÃ THÊM PRACTICES
-const techCategories = {
-  frontend: { icon: Globe, color: "text-blue-400", bg: "bg-blue-500/10", border: "border-blue-500/20", label: "Frontend" },
-  backend: { icon: Code2, color: "text-green-400", bg: "bg-green-500/10", border: "border-green-500/20", label: "Backend" },
-  database: { icon: Database, color: "text-yellow-400", bg: "bg-yellow-500/10", border: "border-yellow-500/20", label: "Database" },
-  devops: { icon: GitBranch, color: "text-purple-400", bg: "bg-purple-500/10", border: "border-purple-500/20", label: "DevOps" }, // Đổi từ Cpu sang GitBranch
-  practices: { icon: Workflow, color: "text-orange-400", bg: "bg-orange-500/10", border: "border-orange-500/20", label: "Practices" },
-  tools: { icon: Cpu, color: "text-primary", bg: "bg-primary/10", border: "border-primary/20", label: "Tools" }, // Đổi từ Wrench sang Cpu
+type Proj = {
+  name: string;
+  url?: string;
+  subtitle: { en: string; vi: string };
+  period: string;
+  tech: string;
+  desc: { en: string; vi: string };
+  highlights: { en: string[]; vi: string[] };
 };
 
-// Helper function để phân loại công nghệ
-const categorizeTech = (tech: string) => {
-  const techLower = tech.toLowerCase();
-
-  // Backend - đồng bộ với getSkillStyle
-  if (["php", "laravel", "node.js", "nodejs", "python", "java", "c#", "ruby", "go"].some(t => techLower.includes(t))) {
-    return "backend";
-  }
-
-  // Frontend - đồng bộ với getSkillStyle
-  if (["javascript", "vue.js", "vuejs", "vue", "react", "angular", "jquery", "bootstrap", "ant design", "css", "html", "scss"].some(t => techLower.includes(t))) {
-    return "frontend";
-  }
-
-  // Database - đồng bộ với getSkillStyle
-  if (["mysql", "sql server", "mssql", "postgresql", "mongodb", "redis", "elasticsearch", "sequelize", "prisma"].some(t => techLower.includes(t))) {
-    return "database";
-  }
-
-  // DevOps & Tools - đồng bộ với getSkillStyle
-  if (["svn", "git", "github", "gitlab", "docker", "kubernetes", "ci/cd", "jenkins", "aws", "azure"].some(t => techLower.includes(t))) {
-    return "devops";
-  }
-
-  // Practices & Architecture - đồng bộ với getSkillStyle
-  if (["rest api", "websocket", "microservices", "api", "graphql", "grpc", "restful"].some(t => techLower.includes(t))) {
-    return "practices";
-  }
-
-  // Default
-  return "tools";
+type Exp = {
+  company: string;
+  url?: string;
+  role: { en: string; vi: string };
+  period: string;
+  place?: string;
+  accent: string;
+  projects: Proj[];
 };
 
-// Component TechTag với fallback an toàn
-const TechTag = ({ tech }: { tech: string }) => {
-  const categoryKey = categorizeTech(tech);
-  const category = techCategories[categoryKey as keyof typeof techCategories] || techCategories.tools;
-  const Icon = category.icon;
-
-  return (
-    <span
-      className={`
-        inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium
-        border transition-all duration-300 hover:scale-105 hover:shadow-lg
-        ${category.bg} ${category.border} ${category.color}
-      `}
-    >
-      <Icon className="w-3.5 h-3.5" />
-      {tech}
-    </span>
-  );
-};
-// Component TechCloud với animation
-const TechCloud = ({ techs }: { techs: string }) => {
-  const techList = techs.split(", ").map(t => t.trim());
-
-  return (
-    <div className="flex flex-wrap gap-2 mb-4">
-      {techList.map((tech, index) => (
-        <div
-          key={index}
-          className="opacity-0 animate-fade-in-up"
-          style={{ animationDelay: `${index * 0.05}s` }}
-        >
-          <TechTag tech={tech} />
-        </div>
-      ))}
-    </div>
-  );
-};
-
-const experiences = [
+const experiences: Exp[] = [
+  {
+    company: "ITVINA",
+    role: { en: "Fullstack Developer", vi: "Fullstack Developer" },
+    period: "05/2026 – Present",
+    place: "HCMC",
+    accent: "text-[hsl(168_84%_52%)]",
+    projects: [
+      {
+        name: "SMARTPOST",
+        subtitle: { en: "Logistics & Delivery Management Platform", vi: "Nền tảng quản lý giao vận" },
+        period: "05/2026 – Present",
+        tech: "PHP, Zend Framework, Laravel, MySQL, jQuery, React Native, Docker, GitLab, Linux",
+        desc: {
+          en: "End-to-end delivery management covering <b>order creation, dispatch, pickup/delivery, financial reconciliation</b> and multi-channel integration (CRM, accounting, HR, Shipper App, Customer App).",
+          vi: "Hệ thống quản lý giao vận toàn trình: <b>tạo đơn, điều phối, lấy/giao hàng, đối soát tài chính</b> và tích hợp đa kênh (CRM, kế toán, nhân sự, app shipper, app khách hàng).",
+        },
+        highlights: {
+          en: [
+            "<b>Proposed and implemented an automated misrouted-order detection workflow</b>, reducing delivery errors and improving dispatch efficiency",
+            "<b>Optimized complex SQL queries and core application logic</b>, significantly improving response times on high-load screens",
+            "<b>Owned end-to-end development and deployment of the React Native mobile apps</b>, using AI-assisted workflows to accelerate delivery on a large legacy codebase",
+          ],
+          vi: [
+            "<b>Đề xuất và triển khai luồng phát hiện đơn giao sai tuyến tự động</b>, giảm lỗi giao hàng và tăng hiệu quả điều phối",
+            "<b>Tối ưu truy vấn SQL phức tạp và logic lõi</b>, cải thiện rõ thời gian phản hồi ở các màn hình tải nặng",
+            "<b>Phụ trách toàn bộ vòng đời phát triển & phát hành app React Native</b>, dùng workflow AI-assisted để tăng tốc trên codebase legacy lớn",
+          ],
+        },
+      },
+    ],
+  },
   {
     company: "NASYS",
     url: "https://nasys.vn",
-    role: { en: "Full Stack Developer", vi: "Full Stack Developer" },
-    period: "7/2023 - 02/2026",
+    role: { en: "Fullstack Developer", vi: "Fullstack Developer" },
+    period: "07/2023 – 02/2026",
+    place: "HCMC",
+    accent: "text-[hsl(262_90%_74%)]",
     projects: [
       {
         name: "U PHARM PASS (UPP)",
         url: "https://upharmpass.ubcare.co.kr/",
-        subtitle: { en: "Pharmacy Management System", vi: "Hệ thống quản lý nhà thuốc" },
-        period: "07/2025 - 01/2026",
+        subtitle: { en: "Pharmacy Chain Management System", vi: "Hệ thống quản lý chuỗi nhà thuốc" },
+        period: "07/2025 – 01/2026",
         tech: "Node.js, Vue.js, Ant Design Vue, SQL Server, Redis, Sequelize, SVN",
         desc: {
-          en: `A management system for the <b>U Pharm Pass (UPP) pharmacy network</b>, supporting <b>100+ branches nationwide</b>, providing preferential pricing policies, membership management, and automated financial workflows.`,
-          vi: `Hệ thống quản lý cho <b>mạng lưới nhà thuốc U Pharm Pass (UPP)</b>, hỗ trợ <b>hơn 100 chi nhánh trên toàn quốc</b>, cung cấp chính sách giá ưu đãi, quản lý thành viên và quy trình tài chính tự động.`
+          en: "Operations management platform for the <b>U Pharm Pass pharmacy network — 100+ branches nationwide</b>.",
+          vi: "Nền tảng vận hành cho <b>mạng lưới nhà thuốc U Pharm Pass — hơn 100 chi nhánh toàn quốc</b>.",
         },
         highlights: {
           en: [
-            "<b>Designed and implemented database architecture</b> based on Figma designs and business requirements, supporting product, membership, and pricing management across <b>100+ pharmacy branches</b>",
-            "<b>Developed automated background workflows using Cron Scheduler</b>, handling CRM data synchronization, monthly settlement generation, payment status updates, and debt record creation",
-            "<b>Built RESTful APIs integrating CRM and internal systems</b>, enabling automated synchronization of customer and payment data",
-            "<b>Improved system reliability</b> by implementing retry and error-handling mechanisms for scheduled jobs interacting with third-party APIs",
-            "<b>Optimized database performance</b> by redesigning Sequelize queries and indexing strategies for settlement processing, payment tracking, and large financial datasets",
+            "<b>Architected a scalable database structure</b> supporting seamless operations across 100+ branches",
+            "Built automated background jobs with <b>Cron Scheduler</b>; improved reliability <b>by 40%</b> through retry and error-handling for third-party API calls",
+            "Developed RESTful APIs integrating <b>CRM and internal systems</b> to automate customer and payment data synchronization",
           ],
           vi: [
-            "<b>Thiết kế và triển khai kiến trúc cơ sở dữ liệu</b> dựa trên thiết kế Figma và yêu cầu nghiệp vụ, hỗ trợ quản lý sản phẩm, thành viên và giá cho hơn <b>100 chi nhánh nhà thuốc</b>",
-            "<b>Phát triển quy trình nền tự động</b> sử dụng Cron Scheduler, xử lý đồng bộ dữ liệu CRM, tạo bảng quyết toán hàng tháng, cập nhật trạng thái thanh toán và tạo bản ghi công nợ",
-            "<b>Xây dựng RESTful APIs tích hợp CRM và hệ thống nội bộ</b>, cho phép đồng bộ tự động dữ liệu khách hàng và thanh toán",
-            "<b>Cải thiện độ tin cậy hệ thống</b> bằng cách triển khai cơ chế thử lại và xử lý lỗi cho các tác vụ định kỳ tương tác với API bên thứ ba",
-            "<b>Tối ưu hiệu suất cơ sở dữ liệu</b> bằng cách thiết kế lại truy vấn Sequelize và chiến lược indexing cho xử lý quyết toán, theo dõi thanh toán và tập dữ liệu tài chính lớn",
-          ]
-        }
+            "<b>Thiết kế cấu trúc dữ liệu mở rộng được</b>, vận hành trơn tru cho hơn 100 chi nhánh",
+            "Xây job nền tự động bằng <b>Cron Scheduler</b>; tăng độ tin cậy <b>40%</b> nhờ retry và xử lý lỗi khi gọi API bên thứ ba",
+            "Xây RESTful APIs tích hợp <b>CRM và hệ thống nội bộ</b>, tự động đồng bộ dữ liệu khách hàng và thanh toán",
+          ],
+        },
       },
       {
         name: "ORDERTABLE",
         url: "https://table.nasys.vn",
-        subtitle: { en: "POS & Restaurant Management System", vi: "Hệ thống POS & Quản lý nhà hàng" },
-        period: "02/2024 – 10/2025",
+        subtitle: { en: "Restaurant POS & Management System", vi: "POS & quản lý nhà hàng" },
+        period: "12/2024 – 10/2025",
         tech: "PHP, Laravel, Bootstrap, jQuery, WebSocket, MySQL, SVN",
         desc: {
-          en: `Developed a <b>POS and restaurant management system</b> supporting order processing, inventory management, staff operations, and automated payments. The platform enables <b>real-time order synchronization between customers, cashiers, and kitchen displays</b>, and allows customers to place orders via <b>QR code at tables</b>.`,
-          vi: `Phát triển hệ thống <b>POS và quản lý nhà hàng</b> hỗ trợ xử lý đơn hàng, quản lý kho, vận hành nhân viên và thanh toán tự động. Nền tảng cho phép <b>đồng bộ đơn hàng thời gian thực giữa khách hàng, thu ngân và màn hình bếp</b>, và cho phép khách hàng đặt món qua <b>mã QR tại bàn</b>.`
+          en: "Real-time POS: <b>customer menus, cashier terminals and kitchen displays</b> stay in sync, with QR table ordering and integrated digital payments.",
+          vi: "POS thời gian thực: <b>menu khách, quầy thu ngân và màn bếp</b> luôn đồng bộ, kèm gọi món bằng QR tại bàn và thanh toán điện tử tích hợp.",
         },
         highlights: {
           en: [
-            "<b>Built a real-time order processing system using Laravel Broadcasting and WebSockets</b>, synchronizing orders between customer ordering pages, cashier terminals, and kitchen displays",
-            "<b>Implemented QR-based table ordering</b>, enabling customers to scan QR codes and place orders directly from mobile devices",
-            "<b>Integrated digital payments via VietQR and mPOS</b>, including transaction verification logic to prevent duplicate payment confirmations",
-            "<b>Developed inventory deduction logic</b> for both single products and composite items, ensuring accurate stock updates during order processing",
-            "<b>Optimized system performance</b> by improving database queries and reducing redundant updates, increasing stability during peak order periods",
+            "Engineered real-time order processing with <b>Laravel Broadcasting + WebSockets</b>, syncing menus, cashier and kitchen displays at <b>&lt;100ms latency</b>",
+            "Implemented <b>QR-code table ordering</b> and <b>VietQR / mPOS payments</b> with transaction validation to prevent duplicate confirmations",
+            "Built inventory deduction logic for single items and combos; optimized queries to <b>increase peak-hour stability by 35%</b>",
           ],
           vi: [
-            "<b>Xây dựng hệ thống xử lý đơn hàng thời gian thực sử dụng Laravel Broadcasting và WebSockets</b>, đồng bộ đơn hàng giữa trang đặt món của khách, thiết bị thu ngân và màn hình bếp",
-            "<b>Triển khai đặt món qua mã QR</b>, cho phép khách hàng quét mã QR và đặt món trực tiếp từ thiết bị di động",
-            "<b>Tích hợp thanh toán kỹ thuật số qua VietQR và mPOS</b>, bao gồm logic xác thực giao dịch để ngăn chặn xác nhận thanh toán trùng lặp",
-            "<b>Phát triển logic trừ kho</b> cho cả sản phẩm đơn lẻ và sản phẩm kết hợp, đảm bảo cập nhật tồn kho chính xác trong quá trình xử lý đơn hàng",
-            "<b>Tối ưu hiệu suất hệ thống</b> bằng cách cải thiện truy vấn cơ sở dữ liệu và giảm cập nhật dư thừa, tăng độ ổn định trong giờ cao điểm",
-          ]
-        }
+            "Xây xử lý đơn thời gian thực bằng <b>Laravel Broadcasting + WebSockets</b>, đồng bộ menu, thu ngân và màn bếp với <b>độ trễ &lt;100ms</b>",
+            "Triển khai <b>gọi món bằng QR tại bàn</b> và thanh toán <b>VietQR / mPOS</b> kèm kiểm tra giao dịch tránh xác nhận trùng",
+            "Xây logic trừ kho cho món đơn và combo; tối ưu truy vấn <b>tăng 35% độ ổn định giờ cao điểm</b>",
+          ],
+        },
       },
       {
         name: "REMOTE7 (Korea)",
         url: "https://remote7.com",
-        subtitle: { en: "Remote Computer Control System", vi: "Hệ thống điều khiển máy tính từ xa" },
+        subtitle: { en: "Browser-Based Remote Desktop", vi: "Điều khiển máy tính qua trình duyệt" },
         period: "07/2023 – 02/2024",
         tech: "PHP, jQuery, Bootstrap, WebSocket, Python, SVN",
         desc: {
-          en: `Developed a system that allows users to <b>remotely control a computer through a web browser</b>, supporting folder navigation, file management, and command-line access on the client machine using <b>WebSocket-based real-time communication</b>.`,
-          vi: `Phát triển hệ thống cho phép người dùng <b>điều khiển máy tính từ xa qua trình duyệt web</b>, hỗ trợ duyệt thư mục, quản lý file và truy cập dòng lệnh trên máy khách sử dụng <b>giao tiếp thời gian thực dựa trên WebSocket</b>.`
+          en: "Remote control of a computer from the browser: folder navigation, file management and command line over <b>WebSocket</b>.",
+          vi: "Điều khiển máy tính từ xa qua trình duyệt: duyệt thư mục, quản lý file và dòng lệnh qua <b>WebSocket</b>.",
         },
         highlights: {
           en: [
-            "<b>Resolved UI rendering issues caused by screen resolution differences</b>, optimizing canvas display for accurate remote screen visualization",
-            "<b>Built adaptive screen scaling and dynamic resizing mechanisms</b>, enabling precise remote interaction across multiple devices and resolutions",
-            "<b>Implemented mobile remote-control configurations</b>, supporting touch gestures such as zoom, click, and double-click for improved usability",
-            "<b>Optimized WebSocket communication</b>, reducing latency between the remote client machine and the browser interface",
+            "Implemented <b>dynamic screen scaling</b> and optimized <b>HTML5 canvas</b> rendering to fix UI distortion across resolutions",
+            "Optimized WebSocket communication, <b>cutting latency by 50%</b> between remote clients and the control interface",
           ],
           vi: [
-            "<b>Giải quyết vấn đề hiển thị UI do khác biệt độ phân giải màn hình</b>, tối ưu hiển thị canvas để hiển thị màn hình từ xa chính xác",
-            "<b>Xây dựng cơ chế co giãn màn hình thích ứng và thay đổi kích thước động</b>, cho phép tương tác từ xa chính xác trên nhiều thiết bị và độ phân giải",
-            "<b>Triển khai cấu hình điều khiển từ xa trên mobile</b>, hỗ trợ cử chỉ chạm như zoom, click và double-click để cải thiện trải nghiệm người dùng",
-            "<b>Tối ưu giao tiếp WebSocket</b>, giảm độ trễ giữa máy khách từ xa và giao diện trình duyệt",
-          ]
-        }
+            "Triển khai <b>co giãn màn hình động</b> và tối ưu render <b>HTML5 canvas</b>, xử lý lỗi hiển thị do khác độ phân giải",
+            "Tối ưu WebSocket, <b>giảm 50% độ trễ</b> giữa máy khách và giao diện điều khiển",
+          ],
+        },
       },
     ],
   },
   {
     company: "Khóa Vàng",
     url: "https://khoavang.vn",
-    role: { en: "Full Stack Developer", vi: "Full Stack Developer" },
-    period: "05/2023 - 06/2023",
+    role: { en: "PHP Developer", vi: "PHP Developer" },
+    period: "05/2023 – 06/2023",
+    place: "HCMC",
+    accent: "text-[hsl(32_96%_68%)]",
     projects: [
       {
-        name: "E-commerce Platform",
-        subtitle: { en: "Computer Hardware Sales", vi: "Bán phần cứng máy tính" },
-        period: "05/2023 - 06/2023",
+        name: "KhoaVang.vn",
+        subtitle: { en: "Computer Hardware E-commerce", vi: "TMĐT phần cứng máy tính" },
+        period: "05/2023 – 06/2023",
         tech: "Laravel, PHP, jQuery, Bootstrap, MySQL, GitHub",
         desc: {
-          en: `Developed an <b>e-commerce platform for computer hardware sales</b> and after-sales services, supporting product browsing, order management, and warranty tracking.`,
-          vi: `Phát triển <b>nền tảng thương mại điện tử bán phần cứng máy tính</b> và dịch vụ hậu mãi, hỗ trợ duyệt sản phẩm, quản lý đơn hàng và theo dõi bảo hành.`
+          en: "E-commerce platform for computer hardware sales with after-sales service and warranty tracking.",
+          vi: "Nền tảng TMĐT bán phần cứng máy tính kèm hậu mãi và theo dõi bảo hành.",
         },
         highlights: {
           en: [
-            "Collaborated with the UX/UI team to optimize the user interface, leading to a 20% reduction in bounce rate and an overall improvement in user satisfaction",
-            "Developed responsive frontend interfaces for product browsing and purchasing workflows",
-            "Implemented a warranty-tracking module that simplified <b>product warranty management for support staff</b>",
-            "Designed and implemented a <b>customer data storage structure to manage user profiles and purchase history</b>",
-            "Fixed UI issues and improved responsive layouts, ensuring <b>consistent display across multiple screen sizes and devices</b>",
+            "Built responsive commerce interfaces with the UX/UI team, <b>reducing bounce rate by 20%</b>",
+            "Implemented a <b>warranty tracking module</b> and customer purchase history to streamline support",
           ],
           vi: [
-            "Phối hợp với nhóm UX/UI để tối ưu giao diện người dùng, giúp giảm 20% tỷ lệ thoát trang và cải thiện sự hài lòng của người dùng",
-            "Phát triển giao diện frontend responsive cho quy trình duyệt sản phẩm và mua hàng",
-            "Triển khai module theo dõi bảo hành giúp đơn giản hóa việc <b>quản lý bảo hành sản phẩm nội bộ cho nhân viên hỗ trợ</b>",
-            "Thiết kế và triển khai cấu trúc lưu trữ dữ liệu khách hàng để quản lý hồ sơ người dùng và lịch sử mua hàng",
-            "Sửa lỗi UI và cải thiện bố cục responsive, <b>đảm bảo hiển thị nhất quán trên nhiều kích thước màn hình và thiết bị</b>",
-          ]
-        }
+            "Xây giao diện bán hàng responsive cùng team UX/UI, <b>giảm 20% tỷ lệ thoát trang</b>",
+            "Xây <b>module theo dõi bảo hành</b> và lịch sử mua hàng, giúp đội hỗ trợ xử lý nhanh hơn",
+          ],
+        },
       },
     ],
   },
   {
     company: "ZERO NINE JSC",
-    url: "",
-    role: { en: "Frontend Intern", vi: "Thực tập sinh Frontend" },
-    period: "02/2023 - 04/2023",
+    role: { en: "Frontend Developer Intern", vi: "Thực tập sinh Frontend" },
+    period: "02/2023 – 04/2023",
+    place: "HCMC",
+    accent: "text-[hsl(330_84%_70%)]",
     projects: [
       {
-        name: "E-commerce Platform",
-        subtitle: { en: "Laptop Sales", vi: "Bán laptop" },
-        period: "02/2023 - 04/2023",
+        name: "Internal web systems",
+        subtitle: { en: "Company website & internal tools", vi: "Website công ty & hệ thống nội bộ" },
+        period: "02/2023 – 04/2023",
         tech: "Angular, React, jQuery, Bootstrap, GitHub",
         desc: {
-          en: `Developed and maintained an <b>e-commerce platform for laptop sales</b>.`,
-          vi: `Phát triển và bảo trì <b>nền tảng thương mại điện tử bán laptop</b>.`
+          en: "Maintained the company website and internal web systems.",
+          vi: "Phát triển và bảo trì website công ty cùng hệ thống web nội bộ.",
         },
         highlights: {
           en: [
-            "Fixed UI/UX issues and improved responsive layouts across multiple devices",
-            "Optimized CSS styles and frontend components for better maintainability",
-            "Assisted in developing a migration script to clean duplicate historical records in the database",
-            "Implemented SEO best practices, leading to a 15% increase in organic traffic and improving search engine ranking positions",
+            "Fixed UI/UX issues, refactored CSS/responsive components and applied SEO practices, <b>increasing organic traffic by 15%</b>",
+            "Wrote database migration scripts to clean up duplicate historical records",
           ],
           vi: [
-            "Sửa lỗi UI/UX và cải thiện bố cục responsive trên nhiều thiết bị",
-            "Tối ưu CSS và các component frontend để dễ bảo trì hơn",
-            "Hỗ trợ phát triển script migration để làm sạch các bản ghi lịch sử trùng lặp trong cơ sở dữ liệu",
-            "Triển khai các best practice SEO, giúp tăng 15% lượng truy cập tự nhiên và cải thiện thứ hạng trên công cụ tìm kiếm",
-          ]
-        }
+            "Sửa lỗi UI/UX, refactor CSS/component responsive và áp dụng SEO, <b>tăng 15% traffic tự nhiên</b>",
+            "Viết script migration làm sạch bản ghi lịch sử trùng lặp",
+          ],
+        },
       },
     ],
   },
 ];
 
-// Component ProjectCard được cải tiến
-const ProjectCard = ({ proj, index }: { proj: any; index: number }) => {
+const ProjectCard = ({ proj, index, accent, exp_period }: { proj: Proj; index: number; accent: string; exp_period: string }) => {
   const { t } = useLanguage();
 
   return (
-    <div
-      className="group relative glass rounded-xl p-6 opacity-0 animate-fade-in hover:shadow-xl transition-all duration-500 hover:-translate-y-1"
-      style={{ animationDelay: `${index * 0.1}s` }}
+    <motion.article
+      initial={{ opacity: 0, y: 26 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.55, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+      className="group relative rounded-2xl border border-border/70 bg-card/40 p-6 sm:p-7 transition-colors hover:border-border overflow-hidden"
     >
-      {/* Gradient border effect on hover */}
-      {/* <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-primary/20 via-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" /> */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[hsl(168_84%_52%)]/[0.06] via-transparent to-[hsl(262_90%_68%)]/[0.06] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-      {/* Timeline dot */}
-      <div className="absolute -left-[2.35rem] top-0 w-3 h-3 rounded-full bg-primary border-2 border-background group-hover:scale-150 transition-transform duration-300" />
+      <header className="relative flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+        <h4 className="font-heading font-semibold text-lg sm:text-xl tracking-tight">
+          {proj.url ? (
+            <a href={proj.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+              {proj.name}
+            </a>
+          ) : (
+            proj.name
+          )}
+        </h4>
+        <span className="text-sm text-muted-foreground">{t(proj.subtitle.en, proj.subtitle.vi)}</span>
+        <span className={`ml-auto font-mono text-[11px] ${accent}`}>{exp_period !== proj.period ? proj.period : ""}</span>
+      </header>
 
-      {/* Project header */}
-      <div className="relative z-10">
-        <div className="flex flex-wrap items-baseline gap-2 mb-1">
-          <h4 className="font-heading font-semibold text-lg group-hover:text-primary transition-colors">
-            {(() => {
-              if (proj.url) {
-                return <a href={proj.url} target="_blank" rel="noopener noreferrer">{proj.name}</a>;
-              } else {
-                return proj.name;
-              }
-            })()}
-          </h4>
-          <p className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{
-            __html: t(proj.subtitle.en, proj.subtitle.vi)
-          }} />
-        </div>
-
-        <p className="text-xs text-primary font-heading mb-3 flex items-center gap-1">
-
-          {proj.period}
-        </p>
-
-        {/* Tech Cloud - Phần được cải tiến */}
-        <TechCloud techs={proj.tech} />
-
-        {/* Description */}
-        <p
-          className="text-sm text-muted-foreground mb-4 leading-relaxed"
-          dangerouslySetInnerHTML={{
-            __html: t(proj.desc.en, proj.desc.vi)
-          }}
-        />
-
-        {/* Highlights with better styling */}
-        <ul className="space-y-2">
-          {(t(proj.highlights.en.join("|||"), proj.highlights.vi.join("|||"))).split("|||").map((h, k) => (
-            <li key={k} className="text-sm text-secondary-foreground flex gap-2 group/item">
-              <span className="text-primary shrink-0 opacity-70 group-hover/item:opacity-100 transition-opacity">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary mt-1.5" />
-              </span>
-              <p className="group-hover/item:translate-x-1 transition-transform duration-300"
-                dangerouslySetInnerHTML={{
-                  __html: h
-                }}
-              />
-            </li>
-          ))}
-        </ul>
+      <div className="relative flex flex-wrap gap-1.5 mt-4 mb-5">
+        {proj.tech.split(", ").map((tech, i) => (
+          <span
+            key={i}
+            className="inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-mono text-muted-foreground border border-border bg-background/50 hover:text-primary hover:border-primary/50 transition-colors"
+          >
+            {tech}
+          </span>
+        ))}
       </div>
-    </div>
+
+      <p
+        className="relative text-sm text-muted-foreground leading-relaxed mb-4 max-w-[72ch]"
+        dangerouslySetInnerHTML={{ __html: t(proj.desc.en, proj.desc.vi) }}
+      />
+
+      <ul className="relative space-y-2.5">
+        {(t(proj.highlights.en.join("|||"), proj.highlights.vi.join("|||"))).split("|||").map((h, k) => (
+          <li key={k} className="flex gap-3 text-sm text-secondary-foreground">
+            <span className="mt-[9px] w-1.5 h-1.5 rounded-full bg-gradient-to-br from-[hsl(168_84%_52%)] to-[hsl(262_90%_68%)] shrink-0" />
+            <p className="leading-relaxed" dangerouslySetInnerHTML={{ __html: h }} />
+          </li>
+        ))}
+      </ul>
+    </motion.article>
   );
 };
 
@@ -313,74 +251,65 @@ const ExperienceSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="experience" className="pt-20 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-20 left-0 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+    <section id="experience" className="relative pt-24 pb-8 overflow-hidden">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute top-24 right-0 w-[420px] h-[420px] rounded-full bg-[hsl(262_90%_60%)]/10 blur-[100px]" />
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-        <h2 className="text-3xl font-bold font-heading text-gradient mb-12 inline-block relative">
-          {t("Experience", "Kinh nghiệm")}
-          <span className="absolute -bottom-2 left-0 w-1/3 h-1 bg-gradient-to-r from-primary to-transparent rounded-full" />
-        </h2>
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.55 }}
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <span className="h-px w-8 bg-primary/70" />
+            <span className="font-mono-label text-primary/90">{t("Career", "Sự nghiệp")}</span>
+          </div>
+          <h2 className="font-heading font-bold tracking-[-0.03em] leading-[1.05] text-[clamp(2rem,4.2vw,3.2rem)] [text-wrap:balance]">
+            {t("Where I've worked", "Tôi đã làm ở đâu")}{" "}
+            <span className="text-muted-foreground">{t("and what shipped.", "và đã ship gì.")}</span>
+          </h2>
+        </motion.div>
 
-        <div className="space-y-12">
+        <div className="mt-14 space-y-20">
           {experiences.map((exp, i) => (
-            <div key={i} className="relative">
-              {/* Company header with hover effect */}
-              <div className="flex items-center gap-3 mb-6 group/company">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center group-hover/company:scale-110 transition-transform duration-300 group-hover/company:bg-primary/20">
-                  <Briefcase className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-xl">
-                    {(() => {
-                      if (exp.url) {
-                        return <a href={exp.url} target="_blank" rel="noopener noreferrer">{exp.company}</a>;
-                      } else {
-                        return exp.company;
-                      }
-                    })()}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover/company:w-full transition-all duration-300" />
-                  </h3>
-                  <p className="mt-2 text-sm text-muted-foreground flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-primary" />
-                    {t(exp.role.en, exp.role.vi)} · {exp.period}
-                  </p>
-                </div>
-              </div>
+            <motion.div
+              key={exp.company}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5 }}
+            >
+              <header className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 pr-1">
+                <span className="font-mono text-xs text-muted-foreground/70">{String(experiences.length - i).padStart(2, "0")}</span>
+                <Briefcase className="w-4 h-4 text-primary" />
+                <h3 className="font-heading font-bold text-xl sm:text-2xl tracking-tight">
+                  {exp.url ? (
+                    <a href={exp.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+                      {exp.company}
+                    </a>
+                  ) : exp.company}
+                </h3>
+                <span className="text-sm text-muted-foreground">{t(exp.role.en, exp.role.vi)}</span>
+                <span className="ml-auto flex items-center gap-2 font-mono text-xs text-muted-foreground">
+                  {exp.place && <><MapPin className="w-3 h-3" />{exp.place}</>}
+                  <span className={exp.accent}>{exp.period}</span>
+                </span>
+              </header>
 
-              {/* Projects */}
-              <div className="ml-5 border-l-2 border-border/50 pl-8 space-y-8 relative">
-                {/* Vertical line gradient */}
-                <div className="absolute left-0 top-1 bottom-0 w-0.5 bg-gradient-to-b from-primary via-primary/50 to-transparent" />
-
+              <div className="ml-1 sm:ml-2 border-l border-border/70 pl-5 sm:pl-8 space-y-5 relative">
+                <div className="absolute -left-[5px] -top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-primary/20" />
+                <div className="absolute left-[-1px] top-1 h-24 w-px bg-gradient-to-b from-primary to-transparent" />
                 {exp.projects.map((proj, j) => (
-                  <ProjectCard key={j} proj={proj} index={i * 3 + j} />
+                  <ProjectCard key={proj.name + j} proj={proj} index={j} accent={exp.accent} exp_period={exp.period} />
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
-
-      <style>{`
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-fade-in-up {
-          animation: fade-in-up 0.5s ease-out forwards;
-        }
-      `}</style>
     </section>
   );
 };

@@ -1,297 +1,126 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import ScrollAnimation from '@/components/ScrollAnimation';
-import { useState, useEffect, useRef } from "react";
-import { 
-  Code2, 
-  Globe, 
-  Database, 
-  Workflow,
-  Braces,
-  Box,
-  GitBranch,
-  Cpu
+import { motion } from "framer-motion";
+import {
+  Braces, Boxes, Database, GitBranch, Plug, Sparkles, ArrowUpRight,
 } from "lucide-react";
 
-// Counter component với animation
-const Counter = ({ end, duration = 1000, suffix = "" }: { end: number; duration?: number; suffix?: string }) => {
-  const [count, setCount] = useState(0);
-  const countRef = useRef<HTMLDivElement>(null);
-  const animationStarted = useRef(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !animationStarted.current) {
-          animationStarted.current = true;
-          let start = 0;
-          const increment = end / (duration / 16);
-          const timer = setInterval(() => {
-            start += increment;
-            if (start >= end) {
-              setCount(end);
-              clearInterval(timer);
-            } else {
-              setCount(Math.floor(start));
-            }
-          }, 16);
-
-          return () => clearInterval(timer);
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    if (countRef.current) {
-      observer.observe(countRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [end, duration]);
-
-  return (
-    <div ref={countRef} className="text-3xl font-bold font-heading text-gradient">
-      {count}{suffix}
-    </div>
-  );
+type Group = {
+  icon: typeof Braces;
+  en: string;
+  vi: string;
+  items: string[];
+  note?: { en: string; vi: string };
 };
 
-// Map icons cho từng category
-const categoryIcons: Record<string, any> = {
-  "Languages": Braces,
-  "Languages & Frameworks": Braces,
-  "Ngôn ngữ & Framework": Braces,
-  "Ngôn ngữ": Braces,
-  "Frameworks": Box,
-  "Databases & ORMs": Database,
-  "Cơ sở dữ liệu & ORM": Database,
-  "Integration": Workflow,
-  "Tích hợp": Workflow,
-  "Framework": Box,
-  "Databases": Database,
-  "Cơ sở dữ liệu": Database,
-  "Tools & DevOps": GitBranch,
-  "Công cụ & DevOps": GitBranch,
-  "Practices": Workflow,
-  "Phương pháp": Workflow,
-};
-
-// Map màu sắc cho từng skill dựa trên công nghệ
-const getSkillStyle = (skill: string) => {
-  const skillLower = skill.toLowerCase();
-  
-  // Backend
-  if (["php", "laravel", "node.js", "nodejs", "python", "java", "c#", "ruby", "go"].includes(skillLower)) {
-    return {
-      bg: "bg-green-500/10",
-      text: "text-green-400",
-      border: "border-green-500/20",
-      hoverBg: "hover:bg-green-500/20",
-      icon: Code2
-    };
-  }
-  
-  // Frontend
-  if (["javascript", "vue.js", "vuejs", "vue", "react", "angular", "jquery", "bootstrap", "ant design", "css", "html", "scss"].some(t => skillLower.includes(t))) {
-    return {
-      bg: "bg-blue-500/10",
-      text: "text-blue-400",
-      border: "border-blue-500/20",
-      hoverBg: "hover:bg-blue-500/20",
-      icon: Globe
-    };
-  }
-  
-  // Database
-  if (["mysql", "sql server", "mssql", "postgresql", "mongodb", "redis", "elasticsearch", "sequelize", "prisma"].some(t => skillLower.includes(t))) {
-    return {
-      bg: "bg-yellow-500/10",
-      text: "text-yellow-400",
-      border: "border-yellow-500/20",
-      hoverBg: "hover:bg-yellow-500/20",
-      icon: Database
-    };
-  }
-  
-  // DevOps & Tools
-  if (["svn", "git", "github", "gitlab", "docker", "kubernetes", "ci/cd", "jenkins", "aws", "azure"].some(t => skillLower.includes(t))) {
-    return {
-      bg: "bg-purple-500/10",
-      text: "text-purple-400",
-      border: "border-purple-500/20",
-      hoverBg: "hover:bg-purple-500/20",
-      icon: GitBranch
-    };
-  }
-  
-  // Practices & Architecture
-  if (["rest api", "websocket", "microservices", "api", "graphql", "grpc"].some(t => skillLower.includes(t))) {
-    return {
-      bg: "bg-orange-500/10",
-      text: "text-orange-400",
-      border: "border-orange-500/20",
-      hoverBg: "hover:bg-orange-500/20",
-      icon: Workflow
-    };
-  }
-  
-  // Default
-  return {
-    bg: "bg-primary/10",
-    text: "text-primary",
-    border: "border-primary/20",
-    hoverBg: "hover:bg-primary/20",
-    icon: Cpu
-  };
-};
-
-// Component SkillCard
-const SkillCard = ({ group, index }: { group: any; index: number }) => {
-  const { t } = useLanguage();
-  const categoryName = t(group.category.en, group.category.vi);
-  const CategoryIcon = categoryIcons[categoryName] || categoryIcons[group.category.en] || Workflow;
-  
-  return (
-    <div
-      className="group relative glass rounded-xl p-6 opacity-0 animate-fade-in transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-      style={{ 
-        animationDelay: `${index * 0.1}s`, 
-        animationFillMode: "forwards"
-      }}
-    >
-      {/* Header với icon */}
-      <div className="relative z-10 flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/20 group-hover:scale-110">
-          <CategoryIcon className="w-5 h-5 text-primary" />
-        </div>
-        <h3 className="font-heading text-sm font-semibold text-primary uppercase tracking-wider">
-          {categoryName}
-        </h3>
-      </div>
-      
-      {/* Skills grid */}
-      <div className="relative z-10 flex flex-wrap gap-2">
-        {group.items.map((skill: string, skillIndex: number) => {
-          const style = getSkillStyle(skill);
-          const SkillIcon = style.icon;
-          
-          return (
-            <span
-              key={skill}
-              className={`
-                inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm
-                border transition-all duration-200 cursor-default
-                ${style.bg} ${style.border} ${style.text} ${style.hoverBg}
-                hover:scale-105 hover:shadow-md hover:-translate-y-0.5
-              `}
-              style={{
-                animation: `fade-in-up 0.5s ease-out ${(index * 5 + skillIndex) * 0.03}s forwards`,
-                opacity: 0
-              }}
-            >
-              <SkillIcon className="w-3.5 h-3.5 opacity-70 group-hover/skill:opacity-100 transition-opacity" />
-              {skill}
-            </span>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
-
-const skills = [
+const groups: Group[] = [
   {
-    category: { en: "Languages & Frameworks", vi: "Ngôn ngữ & Framework" },
-    items: ["PHP", "JavaScript", "Laravel", "Node.js", "Vue.js", "jQuery", "Bootstrap", "Ant Design Vue"],
+    icon: Braces,
+    en: "Languages",
+    vi: "Ngôn ngữ",
+    items: ["PHP 8.x", "JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "SQL"],
   },
   {
-    category: { en: "Databases & ORMs", vi: "Cơ sở dữ liệu & ORM" },
-    items: ["MySQL", "SQL Server", "Redis", "Elasticsearch", "Sequelize", "Prisma"],
+    icon: Boxes,
+    en: "Frameworks & Libraries",
+    vi: "Framework & thư viện",
+    items: ["Laravel", "Zend Framework", "Node.js", "Vue.js", "React Native", "Ant Design Vue", "Bootstrap", "jQuery"],
   },
   {
-    category: { en: "Tools & DevOps", vi: "Công cụ & DevOps" },
-    items: ["SVN", "GitHub", "CI/CD"],
+    icon: Database,
+    en: "Databases & ORMs",
+    vi: "Cơ sở dữ liệu & ORM",
+    items: ["MySQL", "SQL Server", "Redis", "Elasticsearch", "Prisma", "Sequelize"],
   },
   {
-    category: { en: "Integration", vi: "Tích hợp" },
-    items: ["REST API", "WebSocket"],
+    icon: GitBranch,
+    en: "DevOps & Tools",
+    vi: "DevOps & công cụ",
+    items: ["Git", "GitLab", "SVN", "Docker", "Linux", "Cron"],
+  },
+  {
+    icon: Plug,
+    en: "API & Integrations",
+    vi: "API & tích hợp",
+    items: ["RESTful APIs", "WebSocket", "Laravel Broadcasting", "VietQR", "mPOS"],
+  },
+  {
+    icon: Sparkles,
+    en: "AI-assisted workflow",
+    vi: "Quy trình AI-assisted",
+    items: ["AI code generation", "Legacy refactoring", "Prompt engineering", "AI coding tools"],
+    note: {
+      en: "How I keep shipping fast on large legacy codebases.",
+      vi: "Cách tôi giữ tốc độ trên codebase legacy lớn.",
+    },
   },
 ];
 
 const SkillsSection = () => {
   const { t } = useLanguage();
 
-  // Tính toán để chia layout động dựa trên số lượng skills
-  const getGridClass = () => {
-    return skills.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3";
-  };
-
-  // Tính các giá trị cho stats
-  const technologiesCount = skills.reduce((acc, group) => acc + group.items.length, 0);
-  const categoriesCount = skills.length;
-
   return (
-    <section id="skills" className="pt-20 relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-20 left-0 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+    <section id="skills" className="relative py-24 sm:py-28 overflow-hidden">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute -top-32 left-1/4 w-[460px] h-[460px] rounded-full bg-[hsl(262_90%_60%)]/8 blur-[100px]" />
+        <div className="absolute bottom-0 right-0 w-[380px] h-[380px] rounded-full bg-[hsl(168_84%_52%)]/8 blur-[100px]" />
       </div>
-      
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Header với decoration */}
-        <div className="relative inline-block mb-12">
-          <h2 className="text-3xl font-bold font-heading text-gradient">
-            {t("Skills", "Kỹ năng")}
-          </h2>
-          <span className="absolute -bottom-2 left-0 w-1/3 h-1 bg-gradient-to-r from-primary to-transparent rounded-full" />
-          
-          {/* Floating orbs */}
-          <div className="absolute -top-6 -right-6 w-12 h-12 bg-primary/5 rounded-full blur-xl animate-float" />
-          <div className="absolute -bottom-4 -left-8 w-16 h-16 bg-primary/5 rounded-full blur-xl animate-float" style={{ animationDelay: "2s" }} />
-        </div>
 
-        {/* Skills grid */}
-        <div className={`grid sm:grid-cols-2 ${getGridClass()} gap-6 auto-rows-fr`}>
-          {skills.map((group, i) => (
-            <SkillCard key={i} group={group} index={i} />
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 relative">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.55 }}
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <span className="h-px w-8 bg-primary/70" />
+            <span className="font-mono-label text-primary/90">{t("Stack", "Kỹ năng")}</span>
+          </div>
+          <h2 className="font-heading font-bold tracking-[-0.03em] leading-[1.05] text-[clamp(2rem,4.2vw,3.2rem)] [text-wrap:balance]">
+            {t("The tools I reach for", "Bộ đồ nghề tôi dùng")}{" "}
+            <span className="text-muted-foreground">{t("every day.", "mỗi ngày.")}</span>
+          </h2>
+        </motion.div>
+
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border/60 rounded-2xl overflow-hidden border border-border/60">
+          {groups.map((g, i) => (
+            <motion.div
+              key={g.en}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: (i % 3) * 0.06 }}
+              className="group relative bg-background p-6 hover:bg-card/40 transition-colors"
+            >
+              <div className="flex items-center gap-3 mb-5">
+                <span className="w-9 h-9 rounded-lg border border-border/80 bg-card/60 flex items-center justify-center group-hover:border-primary/50 transition-colors">
+                  <g.icon className="w-4 h-4 text-primary" />
+                </span>
+                <h3 className="font-mono-label text-foreground/85">{t(g.en, g.vi)}</h3>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {g.items.map((item) => (
+                  <span
+                    key={item}
+                    className="px-2.5 py-1 rounded-full text-[12px] text-muted-foreground border border-border/70 bg-card/30 hover:text-primary hover:border-primary/40 transition-colors"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              {g.note && (
+                <p className="mt-4 text-xs text-muted-foreground/80 leading-relaxed">
+                  {t(g.note.en, g.note.vi)}
+                </p>
+              )}
+
+              <ArrowUpRight className="absolute top-5 right-5 w-4 h-4 text-muted-foreground/30 group-hover:text-primary transition-colors" />
+            </motion.div>
           ))}
         </div>
-
-        {/* Stats summary với counter animation */}
-        <div className="mt-12 flex flex-wrap justify-center gap-8 opacity-0 animate-fade-in-up" style={{ animationDelay: "0.5s", animationFillMode: "forwards" }}>
-          <div className="text-center">
-            <Counter end={technologiesCount} />
-            <div className="text-sm text-muted-foreground">Technologies</div>
-          </div>
-          <div className="text-center">
-            <Counter end={categoriesCount} />
-            <div className="text-sm text-muted-foreground">Categories</div>
-          </div>
-        </div>
       </div>
-
-      <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-20px); }
-        }
-        .animate-float {
-          animation: float 6s ease-in-out infinite;
-        }
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-fade-in-up {
-          animation: fade-in-up 0.5s ease-out forwards;
-        }
-      `}</style>
     </section>
   );
 };

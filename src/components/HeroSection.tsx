@@ -3,7 +3,7 @@ import { motion, useMotionTemplate, useMotionValue, useSpring, useReducedMotion 
 import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, Phone, Facebook, Download } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import profileImg from "@/assets/avatar.jpg";
-import CV from "@/assets/NguyenHaQuocBao_Backend_Developer.pdf";
+import CV from "@/assets/NguyenHaQuocBao_FullStack_Developer_EN.pdf";
 
 /* ---------- small pieces ---------- */
 
@@ -14,10 +14,7 @@ const Counter = ({ to, suffix = "", duration = 1200 }: { to: number; suffix?: st
   const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (reduce) {
-      setVal(to);
-      return;
-    }
+    if (reduce) { setVal(to); return; }
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
@@ -39,15 +36,10 @@ const Counter = ({ to, suffix = "", duration = 1200 }: { to: number; suffix?: st
     return () => io.disconnect();
   }, [to, duration, reduce]);
 
-  return (
-    <span ref={ref}>
-      {val}
-      {suffix}
-    </span>
-  );
+  return <span ref={ref}>{val}{suffix}</span>;
 };
 
-/* Spotlight card — mouse-follow radial glow + border light */
+/* Spotlight card — mouse-follow radial glow + border light (teal → violet) */
 const SpotlightCard = ({
   children,
   className = "",
@@ -60,8 +52,8 @@ const SpotlightCard = ({
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const opacity = useMotionValue(0);
-  const bg = useMotionTemplate`radial-gradient(520px circle at ${mx}px ${my}px, hsl(172 76% 50% / 0.12), transparent 70%)`;
-  const border = useMotionTemplate`radial-gradient(320px circle at ${mx}px ${my}px, hsl(172 76% 50% / 0.55), transparent 60%)`;
+  const bg = useMotionTemplate`radial-gradient(560px circle at ${mx}px ${my}px, hsl(168 84% 52% / 0.14), transparent 68%)`;
+  const border = useMotionTemplate`radial-gradient(340px circle at ${mx}px ${my}px, hsl(262 90% 70% / 0.65), transparent 62%)`;
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -71,14 +63,14 @@ const SpotlightCard = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 26 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       onMouseMove={onMove}
       onMouseEnter={() => opacity.set(1)}
       onMouseLeave={() => opacity.set(0)}
-      className={`group relative rounded-2xl border border-border/70 bg-card/60 overflow-hidden transition-transform duration-300 hover:-translate-y-1 ${className}`}
+      className={`group relative rounded-2xl border border-border/70 bg-card/55 overflow-hidden transition-transform duration-300 hover:-translate-y-1 ${className}`}
     >
       <motion.div
         aria-hidden
@@ -96,12 +88,29 @@ const SpotlightCard = ({
   );
 };
 
+/* Word-by-word headline reveal */
+const RevealWords = ({ text, className = "", delay = 0 }: { text: string; className?: string; delay?: number }) => (
+  <span className={className}>
+    {text.split(" ").map((w, i) => (
+      <motion.span
+        key={i}
+        className={`inline-block will-change-transform ${className}`}
+        initial={{ opacity: 0, y: "0.6em", rotateX: -40 }}
+        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+        transition={{ duration: 0.55, delay: delay + i * 0.045, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {w}&nbsp;
+      </motion.span>
+    ))}
+  </span>
+);
+
 /* ---------- hero ---------- */
 
 const techMarquee = [
-  "PHP", "Laravel", "Node.js", "Vue.js", "React", "SQL Server", "MySQL", "Redis",
-  "Elasticsearch", "WebSocket", "Docker", "VietQR", "mPOS", "Cron", "Sequelize", "Prisma",
-  "n8n", "OpenAI", "Claude", "Zalo OA",
+  "PHP 8.x", "Laravel", "Zend Framework", "Node.js", "Vue.js", "React Native", "TypeScript",
+  "SQL Server", "MySQL", "Redis", "Elasticsearch", "Prisma", "WebSocket", "Docker", "Linux",
+  "GitLab", "VietQR", "mPOS", "n8n", "OpenAI",
 ];
 
 const servicesMini = [
@@ -111,6 +120,7 @@ const servicesMini = [
     vi: "Cào dữ liệu & tự động hóa",
     enBody: "Crawl products, prices, listings on a schedule. Export to Sheets/DB, alert to Zalo/Telegram on change.",
     viBody: "Cào sản phẩm, giá, tin đăng định kỳ. Xuất ra Sheets/DB, báo Zalo/Telegram khi có thay đổi.",
+    tint: "from-[hsl(168_84%_52%)]/20",
   },
   {
     k: "02",
@@ -118,6 +128,7 @@ const servicesMini = [
     vi: "Chatbot & AI agent",
     enBody: "RAG on your own docs/products, inbox auto-reply escalated to a human, n8n workflows on OpenAI/Claude.",
     viBody: "RAG trên tài liệu/sản phẩm của bạn, auto-reply inbox chuyển người thật khi không chắc, workflow n8n trên OpenAI/Claude.",
+    tint: "from-[hsl(262_90%_68%)]/20",
   },
   {
     k: "03",
@@ -125,6 +136,7 @@ const servicesMini = [
     vi: "Cứu hộ PHP / Laravel",
     enBody: "Bug fixing, slow queries, payment integration (VietQR/mPOS/VNPay), WebSocket realtime features.",
     viBody: "Sửa lỗi, tối ưu truy vấn chậm, tích hợp thanh toán (VietQR/mPOS/VNPay), tính năng realtime WebSocket.",
+    tint: "from-[hsl(32_96%_64%)]/20",
   },
 ];
 
@@ -132,7 +144,7 @@ const HeroSection = () => {
   const { t, lang } = useLanguage();
   const reduce = useReducedMotion();
 
-  /* pointer parallax on the stage glow (very light) */
+  /* pointer parallax */
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 60, damping: 20, mass: 0.6 });
@@ -143,8 +155,7 @@ const HeroSection = () => {
     const onMove = (e: PointerEvent) => {
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
-      px.set(nx * 28);
-      py.set(ny * 18);
+      px.set(nx * 34); py.set(ny * 22);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
@@ -154,45 +165,35 @@ const HeroSection = () => {
     document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
 
-  const headline = lang === "en" ? (
-    <>
-      I ship systems
-      <br />
-      that <span className="text-gradient">actually run.</span>
-    </>
-  ) : (
-    <>
-      Tôi ship hệ thống
-      <br />
-      <span className="text-gradient">chạy thật.</span>
-    </>
-  );
-
-  const sub = t(
-    "Backend engineer shipping POS and payment systems for multi-branch pharmacy chains. Taking a few focused freelance projects each month: scraping & automation, AI chat assistants, PHP/Laravel rescue.",
-    "Backend engineer đã ship hệ thống POS và thanh toán cho chuỗi nhà thuốc đa chi nhánh. Mỗi tháng nhận một vài dự án freelance trọng tâm: cào dữ liệu & tự động hóa, trợ lý AI, cứu hộ PHP/Laravel."
-  );
-
   const stats = [
-    { to: 3, suffix: "", en: "years in production", vi: "năm thực chiến" },
-    { to: 100, suffix: "+", en: "branches served", vi: "chi nhánh phục vụ" },
-    { to: 10, suffix: "+", en: "APIs shipped", vi: "API đã ship" },
+    { to: 3, suffix: "+", en: "years in production", vi: "năm thực chiến" },
+    { to: 100, suffix: "+", en: "pharmacy branches", vi: "chi nhánh nhà thuốc" },
+    { to: 50, suffix: "%", en: "latency cut on realtime", vi: "giảm độ trễ realtime" },
   ];
 
   return (
     <section id="hero-section" className="relative min-h-[100svh] overflow-hidden pt-24 pb-10 noise">
-      {/* Stage: grid + glow + drifting aurora */}
+      {/* ---------- stage: grid + 3 aurora blobs + sweeping beam + ring ---------- */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_70%_60%_at_50%_10%,black,transparent)] opacity-70" />
-        <motion.div
-          style={{ x: sx, y: sy }}
-          className="absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-primary/15 blur-[120px]"
-        />
-        <motion.div
-          style={{ x: sy, y: sx }}
-          className="absolute bottom-[-20%] left-[-10%] h-[520px] w-[520px] rounded-full bg-[hsl(200_80%_55%)]/10 blur-[130px]"
-        />
-        <div className="absolute top-[64%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_75%_60%_at_50%_5%,black,transparent)] opacity-60" />
+
+        <motion.div style={{ x: sx, y: sy }} className="absolute inset-0">
+          <div className="absolute -top-[30%] right-[-15%] h-[1100px] w-[1100px] rounded-full animate-aurora"
+               style={{ background: "radial-gradient(closest-side, hsl(168 84% 52% / 0.32), hsl(168 84% 52% / 0.10) 45%, transparent 72%)" }} />
+          <div className="absolute top-[5%] left-[-20%] h-[1000px] w-[1000px] rounded-full animate-aurora"
+               style={{ animationDelay: "-6s", background: "radial-gradient(closest-side, hsl(262 90% 62% / 0.34), hsl(262 90% 62% / 0.10) 45%, transparent 72%)" }} />
+          <div className="absolute bottom-[-35%] left-[22%] h-[900px] w-[900px] rounded-full animate-aurora"
+               style={{ animationDelay: "-11s", background: "radial-gradient(closest-side, hsl(330 84% 62% / 0.22), hsl(330 84% 62% / 0.06) 45%, transparent 72%)" }} />
+        </motion.div>
+
+        {/* sweeping light beam */}
+        {!reduce && (
+          <div className="pointer-events-none absolute -top-1/2 left-[58%] h-[180%] w-[220px] -rotate-[18deg] bg-gradient-to-b from-transparent via-[hsl(262_90%_75%)]/14 to-transparent blur-2xl animate-beam" />
+        )}
+
+        {/* thin horizon + orbit ring */}
+        <div className="absolute top-[62%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-[hsl(168_84%_52%)]/40 to-transparent" />
+        <div className="pointer-events-none absolute left-1/2 top-[8%] -translate-x-1/2 w-[900px] h-[900px] rounded-full border border-foreground/[0.05] animate-spin-slow" />
       </div>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-6 pb-16">
@@ -216,7 +217,7 @@ const HeroSection = () => {
         </motion.div>
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-          {/* LEFT: statement */}
+          {/* LEFT */}
           <div className="lg:col-span-7">
             <motion.p
               initial={{ opacity: 0 }}
@@ -224,31 +225,42 @@ const HeroSection = () => {
               transition={{ delay: 0.1 }}
               className="font-mono text-xs tracking-[0.22em] uppercase text-muted-foreground mb-5"
             >
-              Nguyễn Hà Quốc Bảo — Backend / Automation
+              Nguyễn Hà Quốc Bảo — <span className="text-gradient">Fullstack &amp; AI-assisted</span>
             </motion.p>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 26 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="font-heading font-bold leading-[1.02] tracking-[-0.035em] text-[clamp(2.4rem,5.6vw,4.4rem)]"
-            >
-              {headline}
-            </motion.h1>
+            <h1 className="font-heading font-bold leading-[1.02] tracking-[-0.035em] text-[clamp(2.4rem,5.6vw,4.4rem)]">
+              {lang === "en" ? (
+                <>
+                  <RevealWords text="I ship systems" />
+                  <br />
+                  <RevealWords text="that" delay={0.18} />{" "}
+                  <RevealWords text="actually run." delay={0.26} className="text-gradient" />
+                </>
+              ) : (
+                <>
+                  <RevealWords text="Tôi ship hệ thống" />
+                  <br />
+                  <RevealWords text="chạy thật." delay={0.24} className="text-gradient" />
+                </>
+              )}
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.18, duration: 0.6 }}
+              transition={{ delay: 0.5, duration: 0.6 }}
               className="mt-6 text-muted-foreground max-w-xl leading-relaxed"
             >
-              {sub}
+              {t(
+                "Fullstack dev since 2023 — POS, 100+ branch pharmacy chain, logistics at ITVINA, React Native apps. Currently taking a few freelance projects a month: scraping & automation, AI chat assistants, PHP/Laravel rescue.",
+                "Fullstack dev từ 2023 — POS, chuỗi nhà thuốc 100+ chi nhánh, logistics tại ITVINA, app React Native. Mỗi tháng nhận vài dự án freelance trọng tâm: cào dữ liệu & tự động hóa, trợ lý AI, cứu hộ PHP/Laravel."
+              )}
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.28, duration: 0.6 }}
+              transition={{ delay: 0.62, duration: 0.6 }}
               className="mt-8 flex flex-wrap items-center gap-3"
             >
               <button
@@ -272,17 +284,15 @@ const HeroSection = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="mt-12 grid grid-cols-3 max-w-lg divide-x divide-border/70"
+              transition={{ delay: 0.75 }}
+              className="mt-12 grid grid-cols-3 max-w-xl divide-x divide-border/70"
             >
               {stats.map((s, i) => (
                 <div key={i} className={i === 0 ? "pr-5" : "px-5"}>
                   <div className="font-heading text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
                     <Counter to={s.to} suffix={s.suffix} />
                   </div>
-                  <div className="text-[11px] sm:text-xs text-muted-foreground mt-1">
-                    {t(s.en, s.vi)}
-                  </div>
+                  <div className="text-[11px] sm:text-xs text-muted-foreground mt-1">{t(s.en, s.vi)}</div>
                 </div>
               ))}
             </motion.div>
@@ -295,25 +305,27 @@ const HeroSection = () => {
             </button>
           </div>
 
-          {/* RIGHT: portrait + floating chips */}
+          {/* RIGHT: portrait + chips */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.35, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 relative flex justify-center lg:justify-end"
           >
             <div className="relative w-[270px] sm:w-[320px]">
-              <div className="absolute -inset-6 rounded-[2rem] bg-primary/10 blur-2xl" aria-hidden />
-              <div className="relative rounded-[1.75rem] overflow-hidden border border-border/80 bg-card">
-                <img
-                  src={profileImg}
-                  alt="Nguyễn Hà Quốc Bảo"
-                  className="w-full aspect-[3/4] object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                  <span className="font-mono text-[10px] tracking-widest uppercase text-primary/90">HCMC · VN</span>
-                  <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">BACKEND · 3Y</span>
+              <div className="absolute -inset-8 rounded-[2.5rem] bg-[hsl(262_90%_60%)]/20 blur-3xl" aria-hidden />
+              <div className="hairline relative rounded-[1.75rem] p-px">
+                <div className="relative rounded-[1.75rem] overflow-hidden bg-card">
+                  <img
+                    src={profileImg}
+                    alt="Nguyễn Hà Quốc Bảo"
+                    className="w-full aspect-[3/4] object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/15 to-transparent" />
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                    <span className="font-mono text-[10px] tracking-widest uppercase text-primary/90">HCMC · VN</span>
+                    <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">FULLSTACK · 3Y</span>
+                  </div>
                 </div>
               </div>
 
@@ -323,15 +335,15 @@ const HeroSection = () => {
                 className="absolute -left-4 sm:-left-8 top-8 rounded-xl border border-border/80 bg-background/85 backdrop-blur px-3 py-2 shadow-lg"
               >
                 <div className="font-mono text-[10px] uppercase tracking-widest text-primary">SQL Server</div>
-                <div className="text-[11px] text-muted-foreground">POS transaction sync</div>
+                <div className="text-[11px] text-muted-foreground">100+ branches</div>
               </motion.div>
               <motion.div
                 animate={reduce ? {} : { y: [0, 8, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
                 className="absolute -right-2 sm:-right-6 bottom-16 rounded-xl border border-border/80 bg-background/85 backdrop-blur px-3 py-2 shadow-lg"
               >
-                <div className="font-mono text-[10px] uppercase tracking-widest text-primary">WebSocket</div>
-                <div className="text-[11px] text-muted-foreground">realtime order flow</div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-[hsl(262_90%_75%)]">WebSocket</div>
+                <div className="text-[11px] text-muted-foreground">&lt;100ms realtime</div>
               </motion.div>
             </div>
           </motion.div>
@@ -346,14 +358,15 @@ const HeroSection = () => {
           {servicesMini.map((s, i) => (
             <SpotlightCard key={s.k} delay={0.08 * i} className="lg:col-span-4">
               <button onClick={() => scrollTo("services")} className="block w-full text-left p-5 sm:p-6">
-                <div className="flex items-center justify-between mb-3">
+                <div className={`absolute inset-x-0 top-0 h-24 bg-gradient-to-b ${s.tint} to-transparent opacity-70 pointer-events-none`} aria-hidden />
+                <div className="relative flex items-center justify-between mb-3">
                   <span className="font-mono text-[11px] text-primary/80">{s.k}</span>
                   <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                 </div>
-                <h3 className="font-heading font-semibold text-base sm:text-lg mb-1.5">
+                <h3 className="relative font-heading font-semibold text-base sm:text-lg mb-1.5">
                   {t(s.en, s.vi)}
                 </h3>
-                <p className="text-[13px] leading-relaxed text-muted-foreground">
+                <p className="relative text-[13px] leading-relaxed text-muted-foreground">
                   {t(s.enBody, s.viBody)}
                 </p>
               </button>
@@ -365,9 +378,9 @@ const HeroSection = () => {
         <div className="mt-10 marquee-wrap relative overflow-hidden border-y border-border/60 py-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
           <div className="marquee-track gap-8 items-center">
             {[...techMarquee, ...techMarquee].map((tech, i) => (
-              <span key={i} className="font-mono text-xs uppercase tracking-widest text-muted-foreground/70 whitespace-nowrap">
+              <span key={i} className="font-mono text-xs uppercase tracking-widest text-muted-foreground/75 whitespace-nowrap">
                 {tech}
-                <span className="ml-8 text-primary/40">/</span>
+                <span className="ml-8 text-gradient">/</span>
               </span>
             ))}
           </div>

@@ -14,7 +14,7 @@ const ContactSection = () => {
   return (
     <section id="contact" className="relative py-24 sm:py-28 overflow-hidden">
       <div className="absolute inset-0 -z-10 bg-grid opacity-25 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black,transparent)]" />
-      <div className="absolute left-1/2 top-10 -translate-x-1/2 w-[520px] h-[320px] bg-primary/10 blur-[120px] rounded-full -z-10" />
+      <div className="absolute left-1/2 top-10 -translate-x-1/2 w-[520px] h-[320px] bg-primary/10 blur-[100px] rounded-full -z-10" />
 
       <div className="max-w-6xl mx-auto px-5 sm:px-6 relative z-10">
         <motion.div
@@ -55,13 +55,16 @@ const ContactSection = () => {
             href="https://zalo.me/0382460421"
             target="_blank"
             rel="noreferrer"
-            className="group rounded-2xl border border-border/70 bg-card/50 p-6 hover:border-primary/50 transition-colors"
+            className="group relative rounded-2xl border border-primary/40 bg-[hsl(168_84%_52%)]/[0.06] p-6 hover:border-primary/70 transition-colors"
           >
+            <span className="absolute top-4 right-4 font-mono text-[10px] uppercase tracking-widest text-primary/90 border border-primary/30 rounded-full px-2 py-0.5">
+              {t("Fastest", "Nhanh nhất")}
+            </span>
             <div className="flex items-center justify-between mb-4">
               <MessageCircle className="w-5 h-5 text-primary" />
               <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
             </div>
-            <div className="font-heading font-semibold text-lg">{t("Message on Zalo", "Nhắn Zalo")}</div>
+            <div className="font-heading font-semibold text-lg">{t("Message me on Zalo", "Nhắn Zalo cho tôi")}</div>
             <div className="text-sm text-muted-foreground mt-1 font-mono">038 246 0421</div>
           </a>
 
@@ -74,7 +77,7 @@ const ContactSection = () => {
               <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
             </div>
             <div className="font-heading font-semibold text-lg">{t("Email me", "Gửi email")}</div>
-            <div className="text-sm text-muted-foreground mt-1 break-all">nguyenhaquocbao2023@gmail.com</div>
+            <div className="text-sm text-muted-foreground mt-1 [overflow-wrap:anywhere]">nguyenhaquocbao2023@gmail.com</div>
           </a>
         </motion.div>
 
@@ -98,7 +101,7 @@ const ContactSection = () => {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={s.label}
-                className="w-11 h-11 rounded-full border border-border/70 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors"
+                className="w-12 h-12 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors"
               >
                 <s.icon className="w-4 h-4" />
               </a>

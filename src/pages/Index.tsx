@@ -9,7 +9,7 @@ import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
 import ServicesSection from "@/components/ServicesSection";
 import { ChevronUp } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import Lenis from "lenis";
 import gif from "@/assets/gif.gif";
 
@@ -45,7 +45,7 @@ const LoadingScreen = () => {
         </div>
       </div>
       <div className="relative mt-6 w-56 h-px bg-border overflow-hidden">
-        <div className="h-full bg-primary" style={{ width: `${progress}%` }} />
+        <div className="h-full" style={{ width: `${progress}%`, background: "linear-gradient(90deg, hsl(168 84% 52%), hsl(262 90% 68%), hsl(32 96% 64%))" }} />
       </div>
       <div className="relative mt-3 font-mono text-[11px] text-primary/80 tabular-nums">
         {String(progress).padStart(3, "0")}
@@ -113,9 +113,21 @@ const Index = () => {
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   };
 
+  const { scrollYProgress } = useScroll();
+  const progressX = useSpring(scrollYProgress, { stiffness: 130, damping: 26, restDelta: 0.001 });
+
   return (
     <LanguageProvider>
       <AnimatePresence>{isLoading && <LoadingScreen />}</AnimatePresence>
+
+      {/* top scroll progress */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[2px] z-[1200] origin-left"
+        style={{
+          scaleX: progressX,
+          background: "linear-gradient(90deg, hsl(168 84% 52%), hsl(262 90% 68%), hsl(32 96% 64%))",
+        }}
+      />
 
       <div className="min-h-screen bg-background">
         <Navbar />
@@ -130,7 +142,7 @@ const Index = () => {
         <EducationSection />
         <ContactSection />
 
-        <footer className="py-8 text-center text-sm text-muted-foreground border-t border-border">
+        <footer className="py-8 text-center text-[13px] text-foreground/60 border-t border-border">
           © 2026 Nguyễn Hà Quốc Bảo. All rights reserved.
         </footer>
 
