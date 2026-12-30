@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, Phone, Facebook, Download } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import IdCard from "@/components/IdCard";
 import profileImg from "@/assets/avatar.jpg";
 import CV from "@/assets/NguyenHaQuocBao_FullStack_Developer_EN.pdf";
 
@@ -167,8 +168,8 @@ const HeroSection = () => {
 
   const stats = [
     { to: 3, suffix: "+", en: "years in production", vi: "năm thực chiến" },
-    { to: 100, suffix: "+", en: "pharmacy branches", vi: "chi nhánh nhà thuốc" },
-    { to: 50, suffix: "%", en: "latency cut on realtime", vi: "giảm độ trễ realtime" },
+    { to: 100, suffix: "+", en: "branches served", vi: "chi nhánh phục vụ" },
+    { to: 35, suffix: "%", en: "peak stability gain", vi: "ổn định giờ cao điểm" },
   ];
 
   return (
@@ -228,19 +229,23 @@ const HeroSection = () => {
               Nguyễn Hà Quốc Bảo — <span className="text-gradient">Fullstack &amp; AI-assisted</span>
             </motion.p>
 
-            <h1 className="font-heading font-bold leading-[1.02] tracking-[-0.035em] text-[clamp(2.4rem,5.6vw,4.4rem)]">
+            <h1 className="font-heading font-bold leading-[1.04] tracking-[-0.035em] text-[clamp(2.1rem,4.9vw,3.9rem)]">
               {lang === "en" ? (
                 <>
-                  <RevealWords text="I ship systems" />
+                  <RevealWords text="Code that earns" />
                   <br />
-                  <RevealWords text="that" delay={0.18} />{" "}
-                  <RevealWords text="actually run." delay={0.26} className="text-gradient" />
+                  <RevealWords text="money and" delay={0.16} />{" "}
+                  <RevealWords text="cuts costs," delay={0.3} />
+                  <br />
+                  <RevealWords text="powered by AI." delay={0.44} className="text-gradient" />
                 </>
               ) : (
                 <>
-                  <RevealWords text="Tôi ship hệ thống" />
+                  <RevealWords text="Viết code kiếm tiền" />
                   <br />
-                  <RevealWords text="chạy thật." delay={0.24} className="text-gradient" />
+                  <RevealWords text="cho doanh nghiệp," delay={0.16} />
+                  <br />
+                  <RevealWords text="tối ưu vận hành bằng AI." delay={0.34} className="text-gradient" />
                 </>
               )}
             </h1>
@@ -252,8 +257,8 @@ const HeroSection = () => {
               className="mt-6 text-muted-foreground max-w-xl leading-relaxed"
             >
               {t(
-                "Fullstack dev since 2023 — POS, 100+ branch pharmacy chain, logistics at ITVINA, React Native apps. Currently taking a few freelance projects a month: scraping & automation, AI chat assistants, PHP/Laravel rescue.",
-                "Fullstack dev từ 2023 — POS, chuỗi nhà thuốc 100+ chi nhánh, logistics tại ITVINA, app React Native. Mỗi tháng nhận vài dự án freelance trọng tâm: cào dữ liệu & tự động hóa, trợ lý AI, cứu hộ PHP/Laravel."
+                "Fullstack dev since 2023: misrouted-order auto-detection for a logistics platform, real-time POS for restaurants, a 100+ branch pharmacy system — plus AI-assisted workflows that keep shipping fast. Taking a few freelance projects a month.",
+                "Fullstack dev từ 2023: tự động phát hiện đơn sai tuyến cho nền tảng giao vận, POS realtime cho nhà hàng, hệ thống nhà thuốc 100+ chi nhánh — kết hợp AI-assisted workflow để ship nhanh. Mỗi tháng nhận vài dự án freelance."
               )}
             </motion.p>
 
@@ -312,27 +317,51 @@ const HeroSection = () => {
             transition={{ delay: 0.35, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 relative flex justify-center lg:justify-end"
           >
-            <div className="relative w-[270px] sm:w-[320px]">
-              <div className="absolute -inset-8 rounded-[2.5rem] bg-[hsl(262_90%_60%)]/20 blur-3xl" aria-hidden />
-              <div className="hairline relative rounded-[1.75rem] p-px">
-                <div className="relative rounded-[1.75rem] overflow-hidden bg-card">
-                  <img
-                    src={profileImg}
-                    alt="Nguyễn Hà Quốc Bảo"
-                    className="w-full aspect-[3/4] object-cover object-center"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/15 to-transparent" />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                    <span className="font-mono text-[10px] tracking-widest uppercase text-primary/90">HCMC · VN</span>
-                    <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">FULLSTACK · 3Y</span>
+            <div className="relative w-[270px] sm:w-[320px] mx-auto lg:mx-0">
+              <div className="absolute top-16 inset-x-0 bottom-0 rounded-[2.5rem] bg-[hsl(262_90%_60%)]/18 blur-3xl" aria-hidden />
+              <IdCard width={270} height={352} className="hidden sm:block">
+                {/* employee badge */}
+                <div className="h-full rounded-[1.25rem] border border-border/80 bg-card shadow-2xl overflow-hidden">
+                  {/* lanyard slot */}
+                  <div className="flex justify-center pt-3 pb-1">
+                    <div className="w-12 h-2 rounded-full bg-background/90 border border-border/70" />
+                  </div>
+                  <div className="px-4 pb-4">
+                    <div className="rounded-xl overflow-hidden relative">
+                      <img
+                        src={profileImg}
+                        alt="Nguyễn Hà Quốc Bảo"
+                        className="w-full aspect-[4/5] object-cover object-center"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+                      <div className="absolute bottom-2 left-2.5 font-mono text-[10px] tracking-widest uppercase text-primary">
+                        HCMC · VN
+                      </div>
+                    </div>
+                    <div className="mt-3 text-center">
+                      <div className="font-heading font-bold text-base leading-tight">Nguyễn Hà Quốc Bảo</div>
+                      <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted-foreground mt-1">
+                        Fullstack Dev · 3+ yrs
+                      </div>
+                    </div>
+                    <div className="mt-3 flex items-center justify-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-primary">
+                        {t("Open to work", "Sẵn sàng nhận việc")}
+                      </span>
+                    </div>
                   </div>
                 </div>
+              </IdCard>
+              {/* fallback static image for mobile / reduced motion */}
+              <div className="sm:hidden rounded-[1.5rem] overflow-hidden border border-border/80 bg-card">
+                <img src={profileImg} alt="Nguyễn Hà Quốc Bảo" className="w-full aspect-[3/4] object-cover object-center" />
               </div>
 
               <motion.div
                 animate={reduce ? {} : { y: [0, -6, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -left-4 sm:-left-8 top-8 rounded-xl border border-border/80 bg-background/85 backdrop-blur px-3 py-2 shadow-lg"
+                className="absolute -left-6 sm:-left-10 top-24 rounded-xl border border-border/80 bg-background/85 backdrop-blur px-3 py-2 shadow-lg"
               >
                 <div className="font-mono text-[10px] uppercase tracking-widest text-primary">SQL Server</div>
                 <div className="text-[11px] text-muted-foreground">100+ branches</div>
@@ -340,10 +369,10 @@ const HeroSection = () => {
               <motion.div
                 animate={reduce ? {} : { y: [0, 8, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
-                className="absolute -right-2 sm:-right-6 bottom-16 rounded-xl border border-border/80 bg-background/85 backdrop-blur px-3 py-2 shadow-lg"
+                className="absolute -right-2 sm:-right-8 bottom-6 rounded-xl border border-border/80 bg-background/85 backdrop-blur px-3 py-2 shadow-lg"
               >
-                <div className="font-mono text-[10px] uppercase tracking-widest text-[hsl(262_90%_75%)]">WebSocket</div>
-                <div className="text-[11px] text-muted-foreground">&lt;100ms realtime</div>
+                <div className="font-mono text-[10px] uppercase tracking-widest text-[hsl(262_90%_75%)]">AI-assisted</div>
+                <div className="text-[11px] text-muted-foreground">ship fast, legacy-safe</div>
               </motion.div>
             </div>
           </motion.div>

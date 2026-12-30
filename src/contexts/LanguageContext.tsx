@@ -17,8 +17,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     if (savedLang && (savedLang === "en" || savedLang === "vi")) {
       return savedLang;
     }
-    // Mặc định là tiếng Anh
-    return "en";
+    // Mặc định là tiếng Việt
+    return "vi";
   };
 
   const [lang, setLang] = useState<Lang>(getInitialLang);
