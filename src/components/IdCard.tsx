@@ -91,8 +91,10 @@ export default function IdCard({ width, height, className = "", children }: Prop
         s.va += s.wind * 0.0032;              // wind pushes strap
         s.vth += s.wind * 0.0016;             // ...and excites the card
         if (!s.wind) {
-          s.va += Math.sin(s.t * 1.05) * 0.0022 + Math.sin(s.t * 0.47 + 2) * 0.0013;
-          s.vth += Math.sin(s.t * 1.6 + 1) * 0.0009;
+          // idle micro-sway: ONE shared driver, in phase → strap & card stay aligned
+          const idle = Math.sin(s.t * 1.05) * 0.0016 + Math.sin(s.t * 0.47 + 2) * 0.0009;
+          s.va += idle;
+          s.vth += idle * 0.6;
         }
       }
 
@@ -123,7 +125,8 @@ export default function IdCard({ width, height, className = "", children }: Prop
 
       s.vth +=
         (-(G / LC) * Math.sin(s.th) -
-          ((axS * Math.cos(s.th) - ayS * Math.sin(s.th)) / LC) * 0.35) * dt;
+          ((axS * Math.cos(s.th) - ayS * Math.sin(s.th)) / LC) * 0.35 +
+          6.5 * (s.a - s.th)) * dt;   // align spring: card hangs along the strap at rest
       s.vth *= 0.986;
       s.th = clamp(s.th + s.vth * dt, -MAX_TH, MAX_TH);
       if (Math.abs(s.th) === MAX_TH) s.vth *= -0.4;
