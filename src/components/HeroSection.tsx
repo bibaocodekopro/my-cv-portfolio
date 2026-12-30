@@ -1,308 +1,391 @@
+import { useEffect, useRef, useState } from "react";
+import { motion, useMotionTemplate, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, Phone, Facebook, Download } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import profileImg from "@/assets/avatar.jpg";
 import CV from "@/assets/NguyenHaQuocBao_Backend_Developer.pdf";
-import { Mail, Phone, MapPin, Linkedin, Github, ChevronDown, Facebook, Calendar } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
 
-// Counter component với animation
-const Counter = ({ end, duration = 1000, suffix = "" }: { end: number; duration?: number; suffix?: string }) => {
-  const [count, setCount] = useState(0);
-  const countRef = useRef<HTMLDivElement>(null);
-  const animationStarted = useRef(false);
-  const [isClient, setIsClient] = useState(false);
+/* ---------- small pieces ---------- */
+
+const Counter = ({ to, suffix = "", duration = 1200 }: { to: number; suffix?: string; duration?: number }) => {
+  const [val, setVal] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const started = useRef(false);
+  const reduce = useReducedMotion();
+
   useEffect(() => {
-    setIsClient(true);
-      // Delay để đợi loading screen kết thúc
-    const timeout = setTimeout(() => {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].isIntersecting && !animationStarted.current) {
-            animationStarted.current = true;
-            let start = 0;
-            const increment = end / (duration / 16);
-            const timer = setInterval(() => {
-              start += increment;
-              if (start >= end) {
-                setCount(end);
-                clearInterval(timer);
-              } else {
-                setCount(Math.floor(start));
-              }
-            }, 16);
-
-            return () => clearInterval(timer);
-          }
-        },
-        { threshold: 0.5 }
-      );
-
-      if (countRef.current) {
-        observer.observe(countRef.current);
-      }
-
-      return () => observer.disconnect();
-    }, 2300); // Delay 100ms để đợi DOM render
-
-    return () => clearTimeout(timeout);
-  }, [end, duration, isClient]);
+    if (reduce) {
+      setVal(to);
+      return;
+    }
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting || started.current) return;
+        started.current = true;
+        const t0 = performance.now();
+        const tick = (now: number) => {
+          const p = Math.min((now - t0) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          setVal(Math.round(to * eased));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [to, duration, reduce]);
 
   return (
-    <div ref={countRef} className="text-xl font-bold text-primary">
-      {count}{suffix}
-    </div>
+    <span ref={ref}>
+      {val}
+      {suffix}
+    </span>
   );
 };
 
-// Signal icon component
-const SignalIcon = () => (
-  <div className="relative flex items-center justify-center">
-    {/* Signal waves */}
-    <div className="absolute w-5 h-5 rounded-full border-2 border-green-400/30 animate-signal-wave" />
-    <div className="absolute w-4 h-4 rounded-full border-2 border-green-400/30 animate-signal-wave" style={{ animationDelay: "0.3s" }} />
-    <div className="absolute w-3 h-3 rounded-full border-2 border-green-400/30 animate-signal-wave" style={{ animationDelay: "0.6s" }} />
-    {/* Center dot */}
-    <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-  </div>
-);
+/* Spotlight card — mouse-follow radial glow + border light */
+const SpotlightCard = ({
+  children,
+  className = "",
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) => {
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const opacity = useMotionValue(0);
+  const bg = useMotionTemplate`radial-gradient(520px circle at ${mx}px ${my}px, hsl(172 76% 50% / 0.12), transparent 70%)`;
+  const border = useMotionTemplate`radial-gradient(320px circle at ${mx}px ${my}px, hsl(172 76% 50% / 0.55), transparent 60%)`;
 
-const HeroSection = () => {
-  const { t } = useLanguage();
-
-  // Tính tuổi
-  const calculateAge = () => {
-    const birthDate = new Date(2001, 2, 19); // 19/03/2001
-    const today = new Date();
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDiff = today.getMonth() - birthDate.getMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-      age--;
-    }
-    return age;
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set(e.clientX - r.left);
+    my.set(e.clientY - r.top);
   };
 
   return (
-    <section id="hero-section" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      onMouseMove={onMove}
+      onMouseEnter={() => opacity.set(1)}
+      onMouseLeave={() => opacity.set(0)}
+      className={`group relative rounded-2xl border border-border/70 bg-card/60 overflow-hidden transition-transform duration-300 hover:-translate-y-1 ${className}`}
+    >
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{ background: border }}
+      />
+      <div className="absolute inset-0 rounded-2xl bg-card/90" aria-hidden />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{ background: bg, opacity }}
+      />
+      <div className="relative z-10 h-full">{children}</div>
+    </motion.div>
+  );
+};
 
-      {/* Background effects */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(175_80%_50%/0.08),transparent_50%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,hsl(200_80%_60%/0.06),transparent_50%)]" />
+/* ---------- hero ---------- */
 
-      {/* Floating orbs */}
-      <div className="absolute top-20 right-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-20 left-20 w-80 h-80 bg-primary/5 rounded-full blur-3xl animate-float" style={{ animationDelay: "1s" }} />
+const techMarquee = [
+  "PHP", "Laravel", "Node.js", "Vue.js", "React", "SQL Server", "MySQL", "Redis",
+  "Elasticsearch", "WebSocket", "Docker", "VietQR", "mPOS", "Cron", "Sequelize", "Prisma",
+  "n8n", "OpenAI", "Claude", "Zalo OA",
+];
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 grid md:grid-cols-2 gap-12 items-center relative z-10">
+const servicesMini = [
+  {
+    k: "01",
+    en: "Data scraping & automation",
+    vi: "Cào dữ liệu & tự động hóa",
+    enBody: "Crawl products, prices, listings on a schedule. Export to Sheets/DB, alert to Zalo/Telegram on change.",
+    viBody: "Cào sản phẩm, giá, tin đăng định kỳ. Xuất ra Sheets/DB, báo Zalo/Telegram khi có thay đổi.",
+  },
+  {
+    k: "02",
+    en: "AI chatbot & agents",
+    vi: "Chatbot & AI agent",
+    enBody: "RAG on your own docs/products, inbox auto-reply escalated to a human, n8n workflows on OpenAI/Claude.",
+    viBody: "RAG trên tài liệu/sản phẩm của bạn, auto-reply inbox chuyển người thật khi không chắc, workflow n8n trên OpenAI/Claude.",
+  },
+  {
+    k: "03",
+    en: "PHP / Laravel rescue",
+    vi: "Cứu hộ PHP / Laravel",
+    enBody: "Bug fixing, slow queries, payment integration (VietQR/mPOS/VNPay), WebSocket realtime features.",
+    viBody: "Sửa lỗi, tối ưu truy vấn chậm, tích hợp thanh toán (VietQR/mPOS/VNPay), tính năng realtime WebSocket.",
+  },
+];
 
-        {/* Text */}
-        <div className="space-y-6">
-          {/* Role với animation */}
-          <div className="inline-block px-4 py-1.5 rounded-full border border-primary/30 text-primary text-sm font-heading opacity-0 animate-fade-in-up">
-            {t("Freelance Web Developer — finish fast, small jobs", "Freelance Web Developer — giao nhanh, việc nhỏ")}
-          </div>
+const HeroSection = () => {
+  const { t, lang } = useLanguage();
+  const reduce = useReducedMotion();
 
-          {/* Name với animation */}
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading leading-tight opacity-0 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
-            {t("Hi, I'm", "Xin chào, tôi là")}{" "}
-            <span className="text-gradient">Nguyễn Hà Quốc Bảo</span>
-          </h1>
+  /* pointer parallax on the stage glow (very light) */
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 60, damping: 20, mass: 0.6 });
+  const sy = useSpring(py, { stiffness: 60, damping: 20, mass: 0.6 });
 
-          {/* Description với animation */}
-          <p className="text-muted-foreground leading-relaxed max-w-lg opacity-0 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-            {t(
-              "Web Developer with 3 years of experience building real-time business systems, including POS systems and pharmacy management platforms supporting 100+ branches. Skilled in RESTful APIs, WebSocket-based synchronization, payment integration, and database performance optimization.",
-              "Web Developer với 3 năm kinh nghiệm xây dựng hệ thống kinh doanh thời gian thực, bao gồm hệ thống POS và nền tảng quản lý nhà thuốc hỗ trợ hơn 100 chi nhánh. Thành thạo RESTful APIs, đồng bộ WebSocket, tích hợp thanh toán và tối ưu hiệu suất cơ sở dữ liệu."
-            )}
-          </p>
+  useEffect(() => {
+    if (reduce) return;
+    const onMove = (e: PointerEvent) => {
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      px.set(nx * 28);
+      py.set(ny * 18);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [px, py, reduce]);
 
-          {/* Quick achievements với animation */}
-          <ul className="space-y-1 text-sm text-muted-foreground opacity-0 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
-            <li className="flex items-start gap-2">
-              <span className="text-primary">⚡</span>
-              <span>
-                {t(
-                  "Designed database for pharmacy system serving 100+ branches across Korea",
-                  "Thiết kế cơ sở dữ liệu cho hệ thống nhà thuốc phục vụ hơn 100 chi nhánh tại Hàn Quốc"
-                )}
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-primary">⚡</span>
-              <span>
-                {t(
-                  "Built automated settlement and CRM sync workflows using Cron Scheduler",
-                  "Xây dựng quy trình tự động quyết toán và đồng bộ CRM bằng Cron Scheduler"
-                )}
-              </span>
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-primary">⚡</span>
-              <span>
-                {t(
-                  "Integrated VietQR and mPOS payments with duplicate transaction prevention",
-                  "Tích hợp thanh toán VietQR và mPOS với cơ chế chống trùng lặp giao dịch"
-                )}
-              </span>
-            </li>
-          </ul>
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
 
-          {/* Mini stats với counter animation */}
-          <div className="flex gap-8 text-sm pt-2">
-            <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>
-              <Counter end={3} />
-              <div className="text-muted-foreground">{t("Years", "Năm")}</div>
-            </div>
-            <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: "0.5s", animationFillMode: "forwards" }}>
-              <Counter end={10} suffix="+" />
-              <div className="text-muted-foreground">{t("APIs", "API")}</div>
-            </div>
-            <div className="opacity-0 animate-fade-in-up" style={{ animationDelay: "0.6s", animationFillMode: "forwards" }}>
-              <Counter end={5} suffix="+" />
-              <div className="text-muted-foreground">{t("Projects", "Dự án")}</div>
-            </div>
-          </div>
+  const headline = lang === "en" ? (
+    <>
+      I ship systems
+      <br />
+      that <span className="text-gradient">actually run.</span>
+    </>
+  ) : (
+    <>
+      Tôi ship hệ thống
+      <br />
+      <span className="text-gradient">chạy thật.</span>
+    </>
+  );
 
+  const sub = t(
+    "Backend engineer shipping POS and payment systems for multi-branch pharmacy chains. Taking a few focused freelance projects each month: scraping & automation, AI chat assistants, PHP/Laravel rescue.",
+    "Backend engineer đã ship hệ thống POS và thanh toán cho chuỗi nhà thuốc đa chi nhánh. Mỗi tháng nhận một vài dự án freelance trọng tâm: cào dữ liệu & tự động hóa, trợ lý AI, cứu hộ PHP/Laravel."
+  );
 
+  const stats = [
+    { to: 3, suffix: "", en: "years in production", vi: "năm thực chiến" },
+    { to: 100, suffix: "+", en: "branches served", vi: "chi nhánh phục vụ" },
+    { to: 10, suffix: "+", en: "APIs shipped", vi: "API đã ship" },
+  ];
 
-          {/* Open to work với signal icon */}
-          <div className="flex items-center gap-2 text-sm font-medium text-green-400 opacity-0 animate-fade-in-up" style={{ animationDelay: "0.7s", animationFillMode: "forwards" }}>
-            <SignalIcon />
-            <span>{t("Freelance · 4h/day · Source code always yours", "Freelance · 4h/ngày · Source code luôn thuộc về bạn")}</span>
-          </div>
-          {/* Birthday info */}
+  return (
+    <section id="hero-section" className="relative min-h-[100svh] overflow-hidden pt-24 pb-10 noise">
+      {/* Stage: grid + glow + drifting aurora */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_70%_60%_at_50%_10%,black,transparent)] opacity-70" />
+        <motion.div
+          style={{ x: sx, y: sy }}
+          className="absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-primary/15 blur-[120px]"
+        />
+        <motion.div
+          style={{ x: sy, y: sx }}
+          className="absolute bottom-[-20%] left-[-10%] h-[520px] w-[520px] rounded-full bg-[hsl(200_80%_55%)]/10 blur-[130px]"
+        />
+        <div className="absolute top-[64%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+      </div>
 
-          {/* Contact với animation */}
-          <div className="flex flex-wrap gap-4 text-sm text-muted-foreground opacity-0 animate-fade-in-up" style={{ animationDelay: "0.8s", animationFillMode: "forwards" }}>
-            <span className="flex items-center gap-2 group">
-              <Calendar className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" /> 2001
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 pb-16">
+        {/* availability row */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-10"
+        >
+          <span className="inline-flex items-center gap-2 text-xs text-primary font-mono">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-primary/60 animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
             </span>
-            <a href="tel:0382460421" className="flex items-center gap-2 hover:text-primary transition-colors group">
-              <Phone className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" /> 038 246 0421
-            </a>
+            {t("Available for freelance · 4h/day", "Sẵn sàng nhận việc · 4h/ngày")}
+          </span>
+          <span className="hidden sm:inline text-xs text-muted-foreground font-mono">
+            HCMC · UTC+7 · remote-friendly
+          </span>
+        </motion.div>
 
-            <a href="mailto:nguyenhaquocbao2023@gmail.com" className="flex items-center gap-2 hover:text-primary transition-colors group">
-              <Mail className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" /> nguyenhaquocbao2023@gmail.com
-            </a>
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-start">
+          {/* LEFT: statement */}
+          <div className="lg:col-span-7">
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.1 }}
+              className="font-mono text-xs tracking-[0.22em] uppercase text-muted-foreground mb-5"
+            >
+              Nguyễn Hà Quốc Bảo — Backend / Automation
+            </motion.p>
 
-            <span className="flex items-center gap-2 group">
-              <MapPin className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" /> {t("Nguyen Dinh Chieu, District 3, HCMC", "Nguyễn Đình Chiểu, Quận 3, TP.HCM")}
-            </span>
+            <motion.h1
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="font-heading font-bold leading-[1.02] tracking-[-0.035em] text-[clamp(2.4rem,5.6vw,4.4rem)]"
+            >
+              {headline}
+            </motion.h1>
 
-            <a href="https://linkedin.com/in/quocbao19" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors group">
-              <Linkedin className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" /> LinkedIn
-            </a>
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.18, duration: 0.6 }}
+              className="mt-6 text-muted-foreground max-w-xl leading-relaxed"
+            >
+              {sub}
+            </motion.p>
 
-            <a href="https://github.com/bibaocodekopro" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors group">
-              <Github className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" /> GitHub
-            </a>
-            <a href="https://fb.com/bibaocodekopro" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-primary transition-colors group">
-              <Facebook className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" /> Facebook
-            </a>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.28, duration: 0.6 }}
+              className="mt-8 flex flex-wrap items-center gap-3"
+            >
+              <button
+                onClick={() => scrollTo("services")}
+                className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.03] active:scale-95"
+              >
+                {t("See how I can help", "Xem tôi giúp được gì")}
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </button>
+              <a
+                href={CV}
+                download
+                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium hover:border-primary/60 hover:text-primary transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                {t("Download CV", "Tải CV")}
+              </a>
+            </motion.div>
+
+            {/* numbers */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              className="mt-12 grid grid-cols-3 max-w-lg divide-x divide-border/70"
+            >
+              {stats.map((s, i) => (
+                <div key={i} className={i === 0 ? "pr-5" : "px-5"}>
+                  <div className="font-heading text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+                    <Counter to={s.to} suffix={s.suffix} />
+                  </div>
+                  <div className="text-[11px] sm:text-xs text-muted-foreground mt-1">
+                    {t(s.en, s.vi)}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+
+            <button
+              onClick={() => scrollTo("contact")}
+              className="mt-4 text-sm text-muted-foreground hover:text-primary transition-colors"
+            >
+              {t("or just say hi →", "hoặc chào một câu →")}
+            </button>
           </div>
 
-          {/* Buttons với animation */}
-          <div className="flex gap-4 pt-2 opacity-0 animate-fade-in-up" style={{ animationDelay: "0.9s", animationFillMode: "forwards" }}>
-            <a
-              href="#experience"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium hover:glow-strong transition-all hover:scale-105"
-            >
-              {t("View My Work", "Xem công việc")}
-            </a>
+          {/* RIGHT: portrait + floating chips */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 relative flex justify-center lg:justify-end"
+          >
+            <div className="relative w-[270px] sm:w-[320px]">
+              <div className="absolute -inset-6 rounded-[2rem] bg-primary/10 blur-2xl" aria-hidden />
+              <div className="relative rounded-[1.75rem] overflow-hidden border border-border/80 bg-card">
+                <img
+                  src={profileImg}
+                  alt="Nguyễn Hà Quốc Bảo"
+                  className="w-full aspect-[3/4] object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                  <span className="font-mono text-[10px] tracking-widest uppercase text-primary/90">HCMC · VN</span>
+                  <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">BACKEND · 3Y</span>
+                </div>
+              </div>
 
-            <a
-              href={CV}
-              download
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all hover:scale-105"
-            >
-              {t("Download CV", "Tải CV")}
-            </a>
+              <motion.div
+                animate={reduce ? {} : { y: [0, -6, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -left-4 sm:-left-8 top-8 rounded-xl border border-border/80 bg-background/85 backdrop-blur px-3 py-2 shadow-lg"
+              >
+                <div className="font-mono text-[10px] uppercase tracking-widest text-primary">SQL Server</div>
+                <div className="text-[11px] text-muted-foreground">POS transaction sync</div>
+              </motion.div>
+              <motion.div
+                animate={reduce ? {} : { y: [0, 8, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
+                className="absolute -right-2 sm:-right-6 bottom-16 rounded-xl border border-border/80 bg-background/85 backdrop-blur px-3 py-2 shadow-lg"
+              >
+                <div className="font-mono text-[10px] uppercase tracking-widest text-primary">WebSocket</div>
+                <div className="text-[11px] text-muted-foreground">realtime order flow</div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* BENTO / 3 services strip */}
+        <div className="mt-20 mb-4 flex items-center gap-3">
+          <span className="h-px w-8 bg-primary/70" />
+          <span className="font-mono-label text-primary/90">{t("What I do", "Tôi làm gì")}</span>
+        </div>
+        <div className="grid lg:grid-cols-12 gap-4">
+          {servicesMini.map((s, i) => (
+            <SpotlightCard key={s.k} delay={0.08 * i} className="lg:col-span-4">
+              <button onClick={() => scrollTo("services")} className="block w-full text-left p-5 sm:p-6">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-mono text-[11px] text-primary/80">{s.k}</span>
+                  <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                </div>
+                <h3 className="font-heading font-semibold text-base sm:text-lg mb-1.5">
+                  {t(s.en, s.vi)}
+                </h3>
+                <p className="text-[13px] leading-relaxed text-muted-foreground">
+                  {t(s.enBody, s.viBody)}
+                </p>
+              </button>
+            </SpotlightCard>
+          ))}
+        </div>
+
+        {/* marquee tech strip */}
+        <div className="mt-10 marquee-wrap relative overflow-hidden border-y border-border/60 py-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <div className="marquee-track gap-8 items-center">
+            {[...techMarquee, ...techMarquee].map((tech, i) => (
+              <span key={i} className="font-mono text-xs uppercase tracking-widest text-muted-foreground/70 whitespace-nowrap">
+                {tech}
+                <span className="ml-8 text-primary/40">/</span>
+              </span>
+            ))}
           </div>
         </div>
 
-        {/* Image với animation */}
-        <div className="flex justify-center opacity-0 animate-fade-in" style={{ animationDelay: "0.4s", animationFillMode: "forwards" }}>
-          <div className="relative group">
-            <div className="w-80 h-80 sm:w-100 sm:h-100 rounded-2xl overflow-hidden border-2 border-primary/30 transition-all duration-500 group-hover:border-primary/50 group-hover:shadow-xl group-hover:scale-105">
-              <img src={profileImg} alt="Nguyễn Hà Quốc Bảo" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-            </div>
-
-            <div className="absolute -bottom-3 -right-3 w-20 h-20 bg-primary/10 rounded-xl border border-primary/20 flex items-center justify-center font-heading text-primary text-sm font-bold animate-bounce-in group-hover:scale-110 transition-transform">
-              3 {t("years", "năm")}
-            </div>
+        {/* socials */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
+          <div className="flex items-center gap-4">
+            <a href="https://github.com/bibaocodekopro" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors inline-flex items-center gap-1.5"><Github className="w-4 h-4" />GitHub</a>
+            <a href="https://linkedin.com/in/quocbao19" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors inline-flex items-center gap-1.5"><Linkedin className="w-4 h-4" />LinkedIn</a>
+            <a href="https://fb.com/bibaocodekopro" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors inline-flex items-center gap-1.5"><Facebook className="w-4 h-4" />Facebook</a>
+          </div>
+          <div className="flex items-center gap-4">
+            <a href="mailto:nguyenhaquocbao2023@gmail.com" className="hover:text-primary transition-colors inline-flex items-center gap-1.5"><Mail className="w-4 h-4" />nguyenhaquocbao2023@gmail.com</a>
+            <a href="tel:0382460421" className="hover:text-primary transition-colors inline-flex items-center gap-1.5"><Phone className="w-4 h-4" />038 246 0421</a>
           </div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <a href="#skills" style={{ zIndex: 100 }} className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground animate-bounce hover:text-primary transition-colors">
-        <ChevronDown className="w-6 h-6" />
-      </a>
-
-      <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-20px); }
-        }
-        .animate-float {
-          animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-fade-in-up {
-          animation: fade-in-up 0.6s ease-out forwards;
-        }
-
-        @keyframes fade-in {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-        .animate-fade-in {
-          animation: fade-in 0.8s ease-out forwards;
-        }
-
-        @keyframes bounce-in {
-          0% {
-            transform: scale(0);
-            opacity: 0;
-          }
-          50% {
-            transform: scale(1.2);
-          }
-          100% {
-            transform: scale(1);
-            opacity: 1;
-          }
-        }
-        .animate-bounce-in {
-          animation: bounce-in 0.5s ease-out forwards;
-        }
-
-        @keyframes signal-wave {
-          0% {
-            transform: scale(0.5);
-            opacity: 1;
-          }
-          100% {
-            transform: scale(2.5);
-            opacity: 0;
-          }
-        }
-        .animate-signal-wave {
-          animation: signal-wave 2s ease-out infinite;
-        }
-      `}</style>
     </section>
   );
 };

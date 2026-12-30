@@ -5,24 +5,26 @@ const LanguageSwitcher = () => {
   const { lang, setLang } = useLanguage();
 
   return (
-    <div className="flex items-center gap-1 glass rounded-full px-1 py-1">
-      <Globe className="w-4 h-4 text-primary mx-2" />
+    <div className="flex items-center gap-0.5 rounded-full border border-border/70 bg-background/40 p-0.5">
+      <Globe className="w-3.5 h-3.5 text-muted-foreground mx-1.5 hidden sm:block" aria-hidden />
       <button
         onClick={() => setLang("en")}
-        className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+        aria-pressed={lang === "en"}
+        className={`px-3 py-2 sm:px-2.5 sm:py-1 rounded-full text-xs font-mono tracking-wide transition-colors ${
           lang === "en"
-            ? "bg-primary text-primary-foreground"
-            : "text-muted-foreground hover:text-foreground"
+            ? "bg-primary/15 text-primary border border-primary/40"
+            : "text-muted-foreground hover:text-foreground border border-transparent"
         }`}
       >
         EN
       </button>
       <button
         onClick={() => setLang("vi")}
-        className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+        aria-pressed={lang === "vi"}
+        className={`px-3 py-2 sm:px-2.5 sm:py-1 rounded-full text-xs font-mono tracking-wide transition-colors ${
           lang === "vi"
-            ? "bg-primary text-primary-foreground"
-            : "text-muted-foreground hover:text-foreground"
+            ? "bg-primary/15 text-primary border border-primary/40"
+            : "text-muted-foreground hover:text-foreground border border-transparent"
         }`}
       >
         VI

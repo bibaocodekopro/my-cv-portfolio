@@ -1,5 +1,7 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Bot, Database, Wrench, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Bot, Database, Wrench, ArrowUpRight, Plus, Minus } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 type Service = {
   icon: typeof Bot;
@@ -12,7 +14,7 @@ type Service = {
 const services: Service[] = [
   {
     icon: Database,
-    title: { en: "Data Scraping & Automation", vi: "Thu thập dữ liệu & Tự động hóa" },
+    title: { en: "Data scraping & automation", vi: "Cào dữ liệu & tự động hóa" },
     tagline: {
       en: "Stop doing by hand what a script can do every night.",
       vi: "Đừng làm tay việc mà một con script có thể chạy mỗi đêm.",
@@ -38,7 +40,7 @@ const services: Service[] = [
   },
   {
     icon: Bot,
-    title: { en: "AI Chatbot & Agent Integration", vi: "Tích hợp Chatbot & AI Agent" },
+    title: { en: "AI chatbot & agents", vi: "Chatbot & AI agent" },
     tagline: {
       en: "An assistant that actually answers from your own data.",
       vi: "Trợ lý trả lời dựa trên chính dữ liệu của bạn.",
@@ -64,7 +66,7 @@ const services: Service[] = [
   },
   {
     icon: Wrench,
-    title: { en: "PHP / Laravel Maintenance & Rescue", vi: "Bảo trì & Cứu hộ PHP / Laravel" },
+    title: { en: "PHP / Laravel rescue", vi: "Cứu hộ PHP / Laravel" },
     tagline: {
       en: "Legacy system acting up? I have lived in those codebases.",
       vi: "Hệ thống cũ trục trặc? Tôi đã sống trong những codebase đó.",
@@ -115,105 +117,153 @@ const steps = [
 
 const ServicesSection = () => {
   const { t, lang } = useLanguage();
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="services" className="pt-20 relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 right-10 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl" />
-      </div>
+    <section id="services" className="relative py-24 sm:py-28 overflow-hidden">
+      <div className="absolute inset-0 -z-10 bg-grid opacity-30 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black,transparent)]" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Header */}
-        <div className="relative inline-block mb-4">
-          <h2 className="text-3xl font-bold font-heading text-gradient">
-            {t("Freelance Services", "Dịch vụ Freelance")}
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 relative z-10">
+        {/* header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.55 }}
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <span className="h-px w-8 bg-primary/70" />
+            <span className="font-mono-label text-primary/90">
+              {t("Freelance services", "Dịch vụ freelance")}
+            </span>
+          </div>
+
+          <h2 className="font-heading font-bold tracking-[-0.03em] leading-[1.05] text-[clamp(2rem,4.2vw,3.2rem)] max-w-3xl [text-wrap:balance]">
+            {t("Three things I do", "Ba việc tôi làm")}{" "}
+            <span className="text-muted-foreground">
+              {t("fast, and properly.", "nhanh, và đúng cách.")}
+            </span>
           </h2>
-          <span className="absolute -bottom-2 left-0 w-1/3 h-1 bg-gradient-to-r from-primary to-transparent rounded-full" />
-        </div>
 
-        <p className="text-muted-foreground max-w-2xl mt-6 mb-12">
-          {t(
-            "Small, well-scoped jobs I can ship fast on top of 3 years of production PHP/Node experience. Remote, 4 hours a day, source code always yours.",
-            "Các đầu việc nhỏ, phạm vi rõ ràng — tôi giao nhanh dựa trên 3 năm kinh nghiệm PHP/Node thực chiến. Làm remote, 4 giờ mỗi ngày, source code luôn thuộc về bạn."
-          )}
-        </p>
+          <p className="mt-5 text-muted-foreground max-w-2xl leading-relaxed">
+            {t(
+              "Small, well-scoped jobs on top of 3 years of production PHP/Node experience. Remote, 4 hours a day, source code always yours.",
+              "Các đầu việc nhỏ, phạm vi rõ ràng — dựa trên 3 năm kinh nghiệm PHP/Node thực chiến. Làm remote, 4 giờ mỗi ngày, source code luôn thuộc về bạn."
+            )}
+          </p>
+        </motion.div>
 
-        {/* Service cards */}
-        <div className="grid md:grid-cols-3 gap-6 items-stretch">
+        {/* numbering list, expandable */}
+        <div className="mt-14 border-t border-border/70">
           {services.map((s, i) => {
             const Icon = s.icon;
+            const isOpen = open === i;
             return (
-              <div
+              <motion.div
                 key={i}
-                className="group relative glass rounded-xl p-6 flex flex-col opacity-0 animate-fade-in hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-                style={{ animationDelay: `${i * 0.1}s`, animationFillMode: "forwards" }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: i * 0.07 }}
+                className="border-b border-border/70"
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 group-hover:bg-primary/20">
-                    <Icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <h3 className="font-heading font-bold text-lg leading-snug">{t(s.title.en, s.title.vi)}</h3>
-                </div>
+                <button
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  className="group w-full text-left py-6 sm:py-7 flex items-start gap-5 sm:gap-8"
+                >
+                  <span className="font-mono text-xs text-primary/70 pt-2 shrink-0">
+                    0{i + 1}
+                  </span>
 
-                <p className="text-sm text-primary/90 mb-4 italic">{t(s.tagline.en, s.tagline.vi)}</p>
+                  <span className="flex-1 min-w-0">
+                    <span className="flex items-center gap-3">
+                      <Icon className="w-5 h-5 text-primary shrink-0" />
+                      <span className="font-heading font-semibold text-xl sm:text-2xl tracking-tight group-hover:text-primary transition-colors">
+                        {t(s.title.en, s.title.vi)}
+                      </span>
+                    </span>
+                    <span className="block mt-2 text-sm text-muted-foreground max-w-2xl">
+                      {t(s.tagline.en, s.tagline.vi)}
+                    </span>
+                  </span>
 
-                <ul className="space-y-2 mb-5 flex-1">
-                  {s.bullets[lang].map((b, bi) => (
-                    <li key={bi} className="text-sm text-secondary-foreground flex gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5 opacity-70" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+                  <span className="shrink-0 mt-0.5 w-10 h-10 rounded-full border border-border bg-card/60 flex items-center justify-center text-foreground/70 group-hover:border-primary/60 group-hover:text-primary transition-colors">
+                    {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                  </span>
+                </button>
 
-                <div className="border-t border-border pt-3 text-xs text-muted-foreground">
-                  {t("You get: ", "Bạn nhận được: ")}
-                  {t(s.deliverables.en, s.deliverables.vi)}
-                </div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="pb-8 pl-0 sm:pl-[3.6rem] grid md:grid-cols-12 gap-6 items-start">
+                        <ul className="md:col-span-7 space-y-2.5">
+                          {s.bullets[lang].map((b, bi) => (
+                            <li key={bi} className="flex gap-3 text-sm text-secondary-foreground">
+                              <span className="mt-[7px] w-1 h-1 rounded-full bg-primary/80 shrink-0" />
+                              <span className="leading-relaxed">{b}</span>
+                            </li>
+                          ))}
+                        </ul>
 
-                <div className="absolute bottom-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              </div>
+                        <div className="md:col-span-5 h-full self-stretch rounded-xl border border-border/70 bg-card/50 p-4 flex flex-col">
+                          <div className="font-mono-label text-primary/80 mb-2">
+                            {t("You get", "Bạn nhận được")}
+                          </div>
+                          <p className="text-sm text-muted-foreground leading-relaxed">
+                            {t(s.deliverables.en, s.deliverables.vi)}
+                          </p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             );
           })}
         </div>
 
-        {/* Process */}
-        <div className="mt-14 glass rounded-xl p-6">
-          <h3 className="font-heading font-bold text-lg mb-5">
-            {t("How we work together", "Cách chúng ta làm việc")}
-          </h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {steps.map((st) => (
-              <div key={st.n} className="flex gap-3">
-                <span className="font-heading font-bold text-primary/60 text-lg">{st.n}</span>
-                <p className="text-sm text-muted-foreground">{t(st.en, st.vi)}</p>
-              </div>
-            ))}
-          </div>
+        {/* process: horizontal numbered rail */}
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border/70 rounded-2xl overflow-hidden border border-border/70">
+          {steps.map((st, i) => (
+            <motion.div
+              key={st.n}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: i * 0.06 }}
+              className="bg-background p-5"
+            >
+              <div className="font-mono text-xs text-primary/70 mb-2">{st.n}</div>
+              <p className="text-sm text-muted-foreground leading-relaxed">{t(st.en, st.vi)}</p>
+            </motion.div>
+          ))}
         </div>
 
         {/* CTA */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium hover:glow-strong transition-all hover:scale-105"
+            className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
           >
             {t("Get a quote in 24h", "Nhận báo giá trong 24h")}
-            <ArrowRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
           <a
             href="https://zalo.me/0382460421"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium hover:border-primary/60 hover:text-primary transition-colors"
           >
             {t("Chat on Zalo", "Chat Zalo")}
           </a>
         </div>
       </div>
-
-      <style>{`\n        @keyframes fade-in {\n          from { opacity: 0; }\n          to { opacity: 1; }\n        }\n        .animate-fade-in {\n          animation: fade-in 0.6s ease-out forwards;\n        }\n      `}</style>
     </section>
   );
 };

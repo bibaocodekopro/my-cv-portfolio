@@ -58,8 +58,14 @@ const Counter = ({ end, duration = 1000, suffix = "" }: { end: number; duration?
 // Map icons cho từng category
 const categoryIcons: Record<string, any> = {
   "Languages": Braces,
+  "Languages & Frameworks": Braces,
+  "Ngôn ngữ & Framework": Braces,
   "Ngôn ngữ": Braces,
   "Frameworks": Box,
+  "Databases & ORMs": Database,
+  "Cơ sở dữ liệu & ORM": Database,
+  "Integration": Workflow,
+  "Tích hợp": Workflow,
   "Framework": Box,
   "Databases": Database,
   "Cơ sở dữ liệu": Database,
@@ -193,11 +199,22 @@ const SkillCard = ({ group, index }: { group: any; index: number }) => {
 };
 
 const skills = [
-  { category: { en: "Languages", vi: "Ngôn ngữ" }, items: ["PHP", "JavaScript"] },
-  { category: { en: "Frameworks", vi: "Framework" }, items: ["Laravel", "Node.js", "Vue.js", "jQuery", "Bootstrap", "Ant Design Vue"] },
-  { category: { en: "Databases", vi: "Cơ sở dữ liệu" }, items: ["MySQL", "SQL Server"] },
-  { category: { en: "Tools & DevOps", vi: "Công cụ & DevOps" }, items: ["SVN", "GitHub", "Redis", "Elasticsearch"] },
-  { category: { en: "Practices", vi: "Phương pháp" }, items: ["REST API", "WebSocket",  "Prisma", "Sequelize", "CI/CD"] },
+  {
+    category: { en: "Languages & Frameworks", vi: "Ngôn ngữ & Framework" },
+    items: ["PHP", "JavaScript", "Laravel", "Node.js", "Vue.js", "jQuery", "Bootstrap", "Ant Design Vue"],
+  },
+  {
+    category: { en: "Databases & ORMs", vi: "Cơ sở dữ liệu & ORM" },
+    items: ["MySQL", "SQL Server", "Redis", "Elasticsearch", "Sequelize", "Prisma"],
+  },
+  {
+    category: { en: "Tools & DevOps", vi: "Công cụ & DevOps" },
+    items: ["SVN", "GitHub", "CI/CD"],
+  },
+  {
+    category: { en: "Integration", vi: "Tích hợp" },
+    items: ["REST API", "WebSocket"],
+  },
 ];
 
 const SkillsSection = () => {
@@ -205,15 +222,12 @@ const SkillsSection = () => {
 
   // Tính toán để chia layout động dựa trên số lượng skills
   const getGridClass = () => {
-    if (skills.length <= 3) return "lg:grid-cols-3";
-    if (skills.length === 4) return "lg:grid-cols-2";
-    return "lg:grid-cols-3";
+    return skills.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3";
   };
 
   // Tính các giá trị cho stats
   const technologiesCount = skills.reduce((acc, group) => acc + group.items.length, 0);
   const categoriesCount = skills.length;
-  const techStacksCount = new Set(skills.flatMap(g => g.items.map(s => getSkillStyle(s).text))).size;
 
   return (
     <section id="skills" className="pt-20 relative overflow-hidden">
@@ -246,16 +260,12 @@ const SkillsSection = () => {
         {/* Stats summary với counter animation */}
         <div className="mt-12 flex flex-wrap justify-center gap-8 opacity-0 animate-fade-in-up" style={{ animationDelay: "0.5s", animationFillMode: "forwards" }}>
           <div className="text-center">
-            <Counter end={technologiesCount} suffix="+" />
+            <Counter end={technologiesCount} />
             <div className="text-sm text-muted-foreground">Technologies</div>
           </div>
           <div className="text-center">
             <Counter end={categoriesCount} />
             <div className="text-sm text-muted-foreground">Categories</div>
-          </div>
-          <div className="text-center">
-            <Counter end={techStacksCount} />
-            <div className="text-sm text-muted-foreground">Tech Stacks</div>
           </div>
         </div>
       </div>
