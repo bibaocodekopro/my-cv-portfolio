@@ -9,6 +9,7 @@ import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
 import { ChevronUp } from "lucide-react";
 import gif from "@/assets/gif.gif";
+import ServicesSection from "@/components/ServicesSection";
 
 // Loading Screen Component
 const LoadingScreen = () => {
@@ -137,6 +138,7 @@ const Index = () => {
 
         <div id="about" className="scroll-mt-16" />
         <SkillsSection />
+        <ServicesSection />
         <ExperienceSection />
         <ProjectsSection />
         <EducationSection />
@@ -182,6 +184,10 @@ const Index = () => {
         }
 
         section.animate-section#experience {
+          animation: fade-in 0.8s ease-out forwards;
+        }
+
+        section.animate-section#services {
           animation: fade-in 0.8s ease-out forwards;
         }
 

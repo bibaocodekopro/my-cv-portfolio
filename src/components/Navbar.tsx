@@ -6,6 +6,7 @@ import icon from "@/assets/icon_.png";
 const navItems = [
   { en: "About", vi: "Giới thiệu", href: "#hero-section" },
   { en: "Skills", vi: "Kỹ năng", href: "#skills" },
+  { en: "Services", vi: "Dịch vụ", href: "#services" },
   { en: "Experience", vi: "Kinh nghiệm", href: "#experience" },
   { en: "Projects", vi: "Dự án", href: "#projects" },
   { en: "Education", vi: "Học vấn", href: "#education" },

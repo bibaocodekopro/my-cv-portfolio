@@ -1,5 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Mail, Phone, MapPin, Linkedin, Github, Facebook } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Github, Facebook, MessageCircle } from "lucide-react";
 
 const ContactSection = () => {
   const { t } = useLanguage();
@@ -7,8 +7,9 @@ const ContactSection = () => {
   const contactItems = [
     { icon: Mail, label: "nguyenhaquocbao2023@gmail.com", href: "mailto:nguyenhaquocbao2023@gmail.com", isLong: true },
     { icon: Phone, label: "038 246 0421", href: "tel:0382460421" },
+    { icon: MessageCircle, label: "Zalo", href: "https://zalo.me/0382460421" },
     { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/quocbao19/" },
-    // { icon: Github, label: "GitHub", href: "https://github.com/bibaocodekopro" },
+    { icon: Github, label: "GitHub", href: "https://github.com/bibaocodekopro" },
     { icon: Facebook, label: "Facebook", href: "https://facebook.com/b1231121" },
     // { icon: MapPin, label: t("District 3, HCMC", "Quận 3, TP.HCM"), href: "#", isLocation: true },
   ];
@@ -36,8 +37,8 @@ const ContactSection = () => {
 
         <p className="text-muted-foreground mb-12 max-w-2xl mx-auto text-center">
           {t(
-            "I'm open to new opportunities. Feel free to reach out!",
-            "Tôi sẵn sàng cho cơ hội mới. Hãy liên hệ với tôi!"
+            "Have a small job that needs to ship fast? Send the details on Zalo or email — you get scope + price within 24h.",
+            "Có đầu việc nhỏ cần giao nhanh? Gửi mô tả qua Zalo hoặc email — nhận phạm vi + báo giá trong 24h."
           )}
         </p>
 
