@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "framer-
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
   { en: "About", vi: "Giới thiệu", href: "#hero-section" },
@@ -92,8 +93,9 @@ const Navbar = () => {
               })}
             </div>
 
-            {/* right: lang + CTA */}
+            {/* right: theme + lang + CTA */}
             <div className="flex items-center gap-2">
+              <ThemeToggle />
               <LanguageSwitcher />
               <a
                 href="https://zalo.me/0382460421"

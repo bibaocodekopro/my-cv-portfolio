@@ -174,17 +174,32 @@ const HeroSection = () => {
 
   return (
     <section id="hero-section" className="relative min-h-[100svh] overflow-hidden pt-24 pb-10 noise">
-      {/* ---------- stage: grid + 3 aurora blobs + sweeping beam + ring ---------- */}
+      {/* ---------- stage: poster gradient wash + halftone corner + grid + aurora + beam ---------- */}
       <div className="absolute inset-0 -z-10">
+        {/* decisive poster wash: teal corner → violet corner */}
+        <div className="absolute inset-0" style={{
+          background:
+            "radial-gradient(1100px 620px at 88% -10%, hsl(262 90% 62% / 0.20), transparent 62%)," +
+            "radial-gradient(900px 540px at -8% 18%, hsl(168 84% 45% / 0.16), transparent 60%)"
+        }} />
+        {/* halftone dot corner (print-zine vibe) */}
+        <div className="absolute -top-8 right-[-60px] w-[420px] h-[300px] opacity-[0.16]" style={{
+          backgroundImage: "radial-gradient(hsl(var(--foreground)) 1.1px, transparent 1.6px)",
+          backgroundSize: "13px 13px",
+          maskImage: "radial-gradient(220px 180px at 75% 20%, black, transparent 75%)",
+          WebkitMaskImage: "radial-gradient(220px 180px at 75% 20%, black, transparent 75%)",
+          transform: "rotate(-6deg)"
+        }} />
+
         <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_75%_60%_at_50%_5%,black,transparent)] opacity-60" />
 
         <motion.div style={{ x: sx, y: sy }} className="absolute inset-0">
           <div className="absolute -top-[30%] right-[-15%] h-[1100px] w-[1100px] rounded-full animate-aurora"
-               style={{ background: "radial-gradient(closest-side, hsl(168 84% 52% / 0.32), hsl(168 84% 52% / 0.10) 45%, transparent 72%)" }} />
+               style={{ background: "radial-gradient(closest-side, hsl(168 84% 52% / 0.26), hsl(168 84% 52% / 0.08) 45%, transparent 72%)" }} />
           <div className="absolute top-[5%] left-[-20%] h-[1000px] w-[1000px] rounded-full animate-aurora"
-               style={{ animationDelay: "-6s", background: "radial-gradient(closest-side, hsl(262 90% 62% / 0.34), hsl(262 90% 62% / 0.10) 45%, transparent 72%)" }} />
+               style={{ animationDelay: "-6s", background: "radial-gradient(closest-side, hsl(262 90% 62% / 0.30), hsl(262 90% 62% / 0.09) 45%, transparent 72%)" }} />
           <div className="absolute bottom-[-35%] left-[22%] h-[900px] w-[900px] rounded-full animate-aurora"
-               style={{ animationDelay: "-11s", background: "radial-gradient(closest-side, hsl(330 84% 62% / 0.22), hsl(330 84% 62% / 0.06) 45%, transparent 72%)" }} />
+               style={{ animationDelay: "-11s", background: "radial-gradient(closest-side, hsl(330 84% 62% / 0.20), hsl(330 84% 62% / 0.05) 45%, transparent 72%)" }} />
         </motion.div>
 
         {/* sweeping light beam */}
@@ -241,9 +256,13 @@ const HeroSection = () => {
                 </>
               ) : (
                 <>
-                  <RevealWords text="Viết code kiếm tiền" />
+                  <RevealWords text="Viết code" />
+                  <span className="relative inline-block">
+                    <RevealWords text="kiếm tiền" delay={0.1} />
+                    <span aria-hidden className="marker-underline absolute inset-x-0 bottom-[0.06em] h-[0.34em] -z-10" />
+                  </span>
                   <br />
-                  <RevealWords text="cho doanh nghiệp," delay={0.16} />
+                  <RevealWords text="cho doanh nghiệp," delay={0.2} />
                   <br />
                   <RevealWords text="tối ưu vận hành bằng AI." delay={0.34} className="text-gradient" />
                 </>
@@ -322,17 +341,6 @@ const HeroSection = () => {
               <IdCard width={270} height={352} className="hidden sm:block">
                 {/* employee badge */}
                 <div className="h-full rounded-[1.25rem] border border-border/80 bg-card shadow-2xl overflow-hidden">
-                  {/* punched slot: transparent window so the rope (behind card) shows through */}
-                  <div className="relative flex justify-center pt-2.5 pb-1.5">
-                    <div className="relative w-16 h-4">
-                      {/* eyelet ring — border only, center transparent */}
-                      <div className="absolute inset-0 rounded-full border-[3px] border-border/90 shadow-[0_1px_3px_rgb(0_0_0/0.5)]" />
-                      {/* inner metal sheen */}
-                      <div className="absolute inset-[3px] rounded-full border border-[hsl(262_90%_70%)]/50" />
-                      {/* top highlight */}
-                      <div className="absolute top-[1px] left-3 right-3 h-px bg-white/25 rounded-full" />
-                    </div>
-                  </div>
                   <div className="px-4 pb-4">
                     <div className="rounded-xl overflow-hidden relative">
                       <img

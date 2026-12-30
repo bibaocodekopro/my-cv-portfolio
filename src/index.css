@@ -53,6 +53,37 @@
   }
 }
 
+/* ---------- light theme (Gen Z daylight): html.light ---------- */
+html.light {
+  --background: 40 60% 97%;
+  --foreground: 232 30% 12%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 232 30% 12%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 232 30% 12%;
+
+  --primary: 168 76% 36%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 42 50% 92%;
+  --secondary-foreground: 232 25% 20%;
+
+  --muted: 42 45% 92%;
+  --muted-foreground: 230 12% 42%;
+
+  --accent: 168 76% 36%;
+  --accent-foreground: 0 0% 100%;
+
+  --border: 230 18% 86%;
+  --input: 230 18% 86%;
+  --ring: 168 76% 36%;
+
+  --glow-primary: 0 0 24px hsl(168 76% 36% / 0.18);
+  --glow-primary-strong: 0 0 48px hsl(168 76% 36% / 0.24);
+}
+
 @layer base {
   * { @apply border-border; }
 
@@ -79,6 +110,14 @@
 }
 
 @layer utilities {
+  /* dark-stage backgrounds read correctly on daylight too */
+  html.light .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--foreground) / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.06) 1px, transparent 1px);
+  }
+  html.light .noise::after { opacity: 0.035; mix-blend-mode: multiply; }
+
   .text-gradient {
     background-image: linear-gradient(100deg, hsl(var(--a1)), hsl(var(--a2)) 55%, hsl(var(--a3)));
     @apply bg-clip-text text-transparent;
@@ -91,6 +130,20 @@
 
   .glow { box-shadow: var(--glow-primary); }
   .glow-strong { box-shadow: var(--glow-primary-strong); }
+
+  /* Gen Z accent strokes — chunky marker underlines / outlines */
+  .sticker {
+    box-shadow:
+      3px 3px 0 0 hsl(var(--a2)),
+      -2px -2px 0 0 hsl(var(--a1) / 0.9);
+  }
+  .marker-underline {
+    background-image: linear-gradient(100deg, hsl(var(--a1) / 0.5), hsl(var(--a2) / 0.5));
+    background-repeat: no-repeat;
+    background-size: 100% 0.32em;
+    background-position: 0 88%;
+    padding-bottom: 0.08em;
+  }
 
   .glass {
     @apply bg-card/60 backdrop-blur-xl border border-border/60;
