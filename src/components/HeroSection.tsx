@@ -338,33 +338,31 @@ const HeroSection = () => {
           >
             <div className="relative w-[270px] sm:w-[320px] mx-auto lg:mx-0">
               <div className="absolute top-16 inset-x-0 bottom-0 rounded-[2.5rem] bg-[hsl(262_90%_60%)]/18 blur-3xl" aria-hidden />
-              <IdCard width={270} height={352} className="hidden sm:block">
-                {/* employee badge */}
-                <div className="h-full rounded-[1.25rem] border border-border/80 bg-card shadow-2xl overflow-hidden">
-                  <div className="px-4 pb-4">
-                    <div className="rounded-xl overflow-hidden relative">
-                      <img
-                        src={profileImg}
-                        alt="Nguyễn Hà Quốc Bảo"
-                        className="w-full aspect-square object-cover object-center"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
-                      <div className="absolute bottom-2 left-2.5 font-mono text-[10px] tracking-widest uppercase text-primary">
-                        HCMC · VN
-                      </div>
+              <IdCard width={270} height={350} className="hidden sm:block">
+                {/* employee badge — equal padding on all four sides, content centered */}
+                <div className="flex h-full flex-col items-center justify-center gap-3 rounded-[1.25rem] border border-border/80 bg-card shadow-2xl overflow-hidden p-[22px]">
+                  <div className="w-full rounded-xl overflow-hidden relative">
+                    <img
+                      src={profileImg}
+                      alt="Nguyễn Hà Quốc Bảo"
+                      className="w-full aspect-square object-cover object-center"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+                    <div className="absolute bottom-2 left-2.5 font-mono text-[10px] tracking-widest uppercase text-primary">
+                      HCMC · VN
                     </div>
-                    <div className="mt-3 text-center">
-                      <div className="font-heading font-bold text-base leading-tight">Nguyễn Hà Quốc Bảo</div>
-                      <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted-foreground mt-1">
-                        Fullstack Dev · 3+ yrs
-                      </div>
+                  </div>
+                  <div className="text-center">
+                    <div className="font-heading font-bold text-base leading-tight">Nguyễn Hà Quốc Bảo</div>
+                    <div className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted-foreground mt-1">
+                      Fullstack Dev · 3+ yrs
                     </div>
-                    <div className="mt-3 flex items-center justify-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-primary">
-                        {t("Open to work", "Sẵn sàng nhận việc")}
-                      </span>
-                    </div>
+                  </div>
+                  <div className="flex items-center justify-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-primary">
+                      {t("Open to work", "Sẵn sàng nhận việc")}
+                    </span>
                   </div>
                 </div>
               </IdCard>

@@ -27,7 +27,7 @@ type Props = {
 };
 
 // distance from card top to the CENTER of the punched slot (px)
-export const SLOT_OFFSET = 22;
+export const SLOT_OFFSET = 14;
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
