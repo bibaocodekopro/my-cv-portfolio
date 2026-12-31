@@ -241,7 +241,7 @@ html.light {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track, .animate-float, .animate-pulse, .animate-bounce,
-  .animate-spin-slow, .animate-aurora, .animate-beam {
+  .animate-spin-slow, .animate-aurora, .animate-beam, .hb-aurora {
     animation: none !important;
   }
 }

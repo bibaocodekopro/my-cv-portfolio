@@ -3,6 +3,7 @@ import { motion, useMotionTemplate, useMotionValue, useSpring, useReducedMotion 
 import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, Phone, Facebook, Download } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import IdCard from "@/components/IdCard";
+import HeroBackground from "@/components/HeroBackground";
 import profileImg from "@/assets/avatar.jpg";
 import CV from "@/assets/NguyenHaQuocBao_FullStack_Developer_EN.pdf";
 
@@ -173,44 +174,14 @@ const HeroSection = () => {
   ];
 
   return (
-    <section id="hero-section" className="relative min-h-[100svh] overflow-hidden pt-24 pb-10 noise">
-      {/* ---------- stage: poster gradient wash + halftone corner + grid + aurora + beam ---------- */}
-      <div className="absolute inset-0 -z-10">
-        {/* decisive poster wash: teal corner → violet corner */}
-        <div className="absolute inset-0" style={{
-          background:
-            "radial-gradient(1100px 620px at 88% -10%, hsl(262 90% 62% / 0.20), transparent 62%)," +
-            "radial-gradient(900px 540px at -8% 18%, hsl(168 84% 45% / 0.16), transparent 60%)"
-        }} />
-        {/* halftone dot corner (print-zine vibe) */}
-        <div className="absolute -top-8 right-[-60px] w-[420px] h-[300px] opacity-[0.16]" style={{
-          backgroundImage: "radial-gradient(hsl(var(--foreground)) 1.1px, transparent 1.6px)",
-          backgroundSize: "13px 13px",
-          maskImage: "radial-gradient(220px 180px at 75% 20%, black, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(220px 180px at 75% 20%, black, transparent 75%)",
-          transform: "rotate(-6deg)"
-        }} />
-
-        <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_75%_60%_at_50%_5%,black,transparent)] opacity-60" />
-
-        <motion.div style={{ x: sx, y: sy }} className="absolute inset-0">
-          <div className="absolute -top-[30%] right-[-15%] h-[1100px] w-[1100px] rounded-full animate-aurora"
-               style={{ background: "radial-gradient(closest-side, hsl(168 84% 52% / 0.26), hsl(168 84% 52% / 0.08) 45%, transparent 72%)" }} />
-          <div className="absolute top-[5%] left-[-20%] h-[1000px] w-[1000px] rounded-full animate-aurora"
-               style={{ animationDelay: "-6s", background: "radial-gradient(closest-side, hsl(262 90% 62% / 0.30), hsl(262 90% 62% / 0.09) 45%, transparent 72%)" }} />
-          <div className="absolute bottom-[-35%] left-[22%] h-[900px] w-[900px] rounded-full animate-aurora"
-               style={{ animationDelay: "-11s", background: "radial-gradient(closest-side, hsl(330 84% 62% / 0.20), hsl(330 84% 62% / 0.05) 45%, transparent 72%)" }} />
-        </motion.div>
-
-        {/* sweeping light beam */}
-        {!reduce && (
-          <div className="pointer-events-none absolute -top-1/2 left-[58%] h-[180%] w-[220px] -rotate-[18deg] bg-gradient-to-b from-transparent via-[hsl(262_90%_75%)]/14 to-transparent blur-2xl animate-beam" />
-        )}
-
-        {/* thin horizon + orbit ring */}
-        <div className="absolute top-[62%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-[hsl(168_84%_52%)]/40 to-transparent" />
-        <div className="pointer-events-none absolute left-1/2 top-[8%] -translate-x-1/2 w-[900px] h-[900px] rounded-full border border-foreground/[0.05] animate-spin-slow" />
-      </div>
+    <section id="hero-section" className="relative isolate min-h-[100svh] overflow-hidden pt-24 pb-10 noise">
+      {/* ---------- stage: canvas flow field + aurora + rings + halftone + wordmark ---------- */}
+      <motion.div
+        style={{ x: sx, y: sy }}
+        className="absolute -inset-[4%] -z-10"
+      >
+        <HeroBackground />
+      </motion.div>
 
       <div className="max-w-6xl mx-auto px-5 sm:px-6 pb-16">
         {/* availability row */}
@@ -374,7 +345,7 @@ const HeroSection = () => {
               <motion.div
                 animate={reduce ? {} : { y: [0, -6, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -left-6 sm:-left-10 top-24 rounded-xl border border-border/80 bg-background/85 backdrop-blur px-3 py-2 shadow-lg"
+                className="absolute -left-14 sm:-left-24 top-28 z-30 rounded-xl border border-primary/40 bg-background/90 backdrop-blur px-3 py-2 shadow-[0_8px_30px_rgb(0_0_0/0.45)]"
               >
                 <div className="font-mono text-[10px] uppercase tracking-widest text-primary">SQL Server</div>
                 <div className="text-[11px] text-muted-foreground">100+ branches</div>
@@ -382,7 +353,7 @@ const HeroSection = () => {
               <motion.div
                 animate={reduce ? {} : { y: [0, 8, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
-                className="absolute -right-2 sm:-right-8 bottom-6 rounded-xl border border-border/80 bg-background/85 backdrop-blur px-3 py-2 shadow-lg"
+                className="absolute -right-10 sm:-right-16 bottom-10 z-30 rounded-xl border border-[hsl(262_90%_70%)]/45 bg-background/90 backdrop-blur px-3 py-2 shadow-[0_8px_30px_rgb(0_0_0/0.45)]"
               >
                 <div className="font-mono text-[10px] uppercase tracking-widest text-[hsl(262_90%_75%)]">AI-assisted</div>
                 <div className="text-[11px] text-muted-foreground">ship fast, legacy-safe</div>
